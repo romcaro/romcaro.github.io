@@ -272,7 +272,6 @@ section.on>h2::before{background:var(--lemon);border-color:#111}
   <p>Mon objectif est de devenir ingénieur. L’année prochaine, je compte me réorienter vers un BUT GEII : j’y trouverai une approche plus concrète, avec de l’électronique en plus de l’informatique, qui complète ce que j’ai appris ici.</p>
   <div class="steps" id="steps" role="tablist" aria-label="Mon parcours"></div>
   <div class="step-panel" id="spanel" role="tabpanel" aria-live="polite"></div>
-  <p class="todo">À compléter : ce qui t’a mené au BUT (bac, motivations) et le type d’école d’ingénieurs visé.</p>
 </section>
 
 <section id="competences">
@@ -291,7 +290,7 @@ section.on>h2::before{background:var(--lemon);border-color:#111}
 <section id="contact">
   <h2>Contact</h2>
   <p><a href="https://github.com/romcaro">github.com/romcaro</a> <button class="chip" id="copy" type="button">Copier le lien</button></p>
-  <p class="todo">À compléter : e-mail et LinkedIn si tu souhaites les afficher.</p>
+  <p>E-mail : <a href="mailto:roman.caro@etu.unilim.fr">roman.caro@etu.unilim.fr</a></p>
 </section>
 </main>
 
@@ -310,22 +309,47 @@ var C=[
 //   j : {C1:"pourquoi ce projet prouve C1", …}   repo : "https://github.com/romcaro/…"
 //   imgs : [{src:"images/latice-1.png", cap:"Légende", alt:"Description"}, …]
 var P=[
- {id:"p-examap",t:"Examap – gestion des placements d’examen",k:"SAÉ",d:"Automne 2026 · 2ᵉ année",tags:["React","Vite","JavaScript","HTML/CSS"],c:["C1","C5","C6"],
+ {id:"p-examap",t:"Examap – gestion des placements d’examen",k:"SAÉ en équipe de 4",d:"Automne 2026 · 2ᵉ année · en cours",tags:["React","Vite","Spring Boot","Hibernate","MariaDB","JavaScript","HTML/CSS"],c:["C1","C5","C6"],
+  ctx:"SAÉ réalisée en équipe de quatre, pas encore terminée.",
+  contrib:"Je m’occupe surtout de la partie frontend, en React avec Vite.",
+  diff:"La liaison entre le front et le back : nous nous sommes documentés et avons réglé les problèmes.",
+  learn:"J’ai surtout appris React.",
+  j:{C1:"Développement de l’interface en React/Vite, reliée au back-end Spring Boot.",C6:"Équipe de quatre avec répartition des rôles : je m’occupe surtout du frontend."},
+  repo:"https://github.com/romcaro/ExaMap",
   s:"Application web qui automatise l’attribution des places dans les salles d’examen, avec filtrage dynamique par groupes de TD/TP.",
-  b:["Interface réactive et intuitive sous React et Vite.","Filtrage par groupes d’étudiants et gestion dynamique des plans de salle.","Architecture front-end modulaire pensée pour un usage administratif rapide."],
-  todo:"ma contribution personnelle, le lien du dépôt, une capture d’écran."},
+  b:["Interface réactive et intuitive sous React et Vite.","Filtrage par groupes d’étudiants et gestion dynamique des plans de salle.","Architecture front-end modulaire pensée pour un usage administratif rapide.","Interface reliée au back-end : Spring Boot, Hibernate et base de données MariaDB."],
+  todo:"une capture d’écran."},
  {id:"p-recettes",t:"Plateforme de recettes de cuisine",k:"TP",d:"Automne 2026 · 2ᵉ année",tags:["PHP","MySQL","HTML/CSS"],c:["C1","C4"],
+  ctx:"TP individuel : site de recettes entièrement fonctionnel (favoris et commentaires).",
+  contrib:"Projet individuel, réalisé seul de bout en bout.",
+  demarche:"J’ai suivi les TP dans l’ordre, en ajoutant les fonctionnalités au fil des séances.",
+  diff:"Quelques problèmes divers, peu graves, que j’ai résolus directement.",
+  learn:"J’ai appris les bases de PHP.",
+  j:{C1:"Site web dynamique en PHP : authentification, favoris et commentaires.",C4:"Données gérées dans une base MySQL, avec des requêtes PHP sécurisées."},
+  local:true,
   s:"Application web dynamique pour consulter, publier et commenter des recettes, avec gestion des données côté serveur.",
   b:["Authentification et gestion des sessions utilisateurs.","Favoris et espace de commentaires.","Base de données relationnelle MySQL et requêtes PHP sécurisées."],
-  todo:"le lien du dépôt, une capture d’écran."},
+  todo:"une capture d’écran."},
  {id:"p-latice",t:"Latice – jeu de plateau numérique",k:"SAÉ en équipe de 3",d:"Mai–juin 2026 · 1ʳᵉ année",tags:["Java","JavaFX","JUnit","Git/GitHub","Eclipse"],c:["C1","C5","C6"],ctx:"SAÉ réalisée en équipe de trois développeurs.",
+  contrib:"J’ai beaucoup codé et j’ai pris en charge la partie visuelle en JavaFX.",
+  diff:["Le travail à plusieurs sur le même dépôt a posé pas mal de problèmes autour des commits ; nous les avons résolus en équipe.","La gestion du temps et de la quantité de travail à fournir sur la durée du projet."],
+  learn:["J’ai appris à mieux gérer mon temps et la quantité de travail.","Ce que j’améliorerais aujourd’hui : la gestion de projet, mon principal axe de progrès."],
+  j:{C1:"J’ai beaucoup codé et réalisé la partie visuelle en JavaFX.",C5:"Premier projet d’équipe de cette taille : il m’a confronté à la gestion du temps et de la charge de travail, qui reste mon axe de progrès.",C6:"Travail à trois via Git et GitHub : des problèmes de commits sont apparus, puis ont été résolus ensemble."},
+  repo:"https://github.com/romcaro/latice",
   s:"Adaptation numérique complète du jeu de société Latice : architecture objet, interface graphique, multimédia et tests.",
   b:["Interface JavaFX interactive avec glisser-déposer des tuiles.","Assets visuels personnalisés et effets sonores.","Tests unitaires JUnit pour fiabiliser les règles du jeu, travail collaboratif sur GitHub."],
-  todo:"ma part exacte dans l’équipe, le lien du dépôt, une capture d’écran."},
- {id:"p-tri",t:"Benchmark d’algorithmes de tri",k:"SAÉ",d:"Déc. 2025–janv. 2026 · 1ʳᵉ année",tags:["Python","tracemalloc","matplotlib"],c:["C2"],
+  todo:"une capture d’écran."},
+ {id:"p-tri",t:"Benchmark d’algorithmes de tri",k:"SAÉ en binôme",d:"Déc. 2025–janv. 2026 · 1ʳᵉ année",tags:["Python","tracemalloc","matplotlib"],c:["C2"],
+  ctx:"SAÉ réalisée en groupe de deux.",
+  contrib:"Nous étions deux et nous nous sommes réparti le code.",
+  demarche:"Projet réalisé en Python, avec matplotlib pour tracer les résultats.",
+  diff:"Des problèmes de performances de l’ordinateur lors des mesures.",
+  learn:"J’ai appris à optimiser le code afin d’obtenir de meilleurs résultats.",
+  j:{C2:"Comparaison de trois algorithmes de tri sur des données de taille croissante, avec optimisation du code pour de meilleurs résultats."},
+  priv:true,
   s:"Étude expérimentale du temps d’exécution et de la mémoire du tri à bulles, du tri par insertion et du tri fusion sur des jeux de données de taille croissante.",
   b:["Mesure précise du temps et de l’allocation mémoire avec tracemalloc.","Graphiques comparatifs générés avec matplotlib pour visualiser O(n²) face à O(n log n)."],
-  todo:"lien du dépôt ou du rapport, un graphique."},
+  todo:"un graphique des résultats."},
  {id:"p-vgsales",t:"Base de données relationnelle vgsales",k:"SAÉ",d:"Déc. 2025–janv. 2026 · 1ʳᵉ année",tags:["SQL","PostgreSQL","SQL Server","MySQL"],c:["C4"],
   s:"Modélisation, implémentation et exploitation d’une base consacrée aux ventes mondiales de jeux vidéo, à partir d’un jeu de données brut.",
   b:["Normalisation, schéma relationnel, clés primaires et étrangères, contraintes d’intégrité.","Requêtes complexes (jointures multiples, sous-requêtes, agrégations) par plateforme, genre et région."],
@@ -358,7 +382,7 @@ C.forEach(function(x){
 });
 P.forEach(function(q){
  p+='<div class="pr" data-c="'+q.c.join(" ")+'" data-tags="|'+q.tags.join("|")+'|"><div class="in">'+acc(q.id,'<h3>'+q.t+'</h3><span class="badges">'+q.c.map(function(k){return '<span>'+k+'</span>'}).join("")+'</span><span class="meta">'+q.k+' · '+q.d+'</span>',
-  '<div class="tags">'+q.tags.map(function(t){return '<span>'+t+'</span>'}).join("")+'</div><p>'+q.s+'</p><ul>'+q.b.map(function(b){return '<li>'+b+'</li>'}).join("")+'</ul><p class="todo">À compléter : '+q.todo+'</p>'+(q.imgs&&q.imgs.length?'<img class="pthumb" src="'+q.imgs[0].src+'" alt="'+(q.imgs[0].alt||q.imgs[0].cap||q.t)+'" data-detail="'+q.id+'" loading="lazy">':'')+'<p><button type="button" class="chip" data-detail="'+q.id+'">Voir le projet en détail →</button></p>')+'</div></div>';
+  '<div class="tags">'+q.tags.map(function(t){return '<span>'+t+'</span>'}).join("")+'</div><p>'+q.s+'</p><ul>'+q.b.map(function(b){return '<li>'+b+'</li>'}).join("")+'</ul>'+(q.repo?'<p><a href="'+q.repo+'">Dépôt GitHub →</a></p>':'')+(q.todo?'<p class="todo">À compléter : '+q.todo+'</p>':'')+(q.imgs&&q.imgs.length?'<img class="pthumb" src="'+q.imgs[0].src+'" alt="'+(q.imgs[0].alt||q.imgs[0].cap||q.t)+'" data-detail="'+q.id+'" loading="lazy">':'')+'<p><button type="button" class="chip" data-detail="'+q.id+'">Voir le projet en détail →</button></p>')+'</div></div>';
 });
 document.getElementById("gauges").innerHTML=g;
 document.getElementById("comps").innerHTML=c;
@@ -606,7 +630,7 @@ addEventListener("scroll",function(){top_.classList.toggle("show",scrollY>700)},
    +sec("Ce que j’ai appris",q.learn,"ce que ce projet m’a appris, mon degré d’autonomie, ce que je dois encore améliorer.")
    +'<h2>Compétences mobilisées</h2><ul>'+comps+'</ul>'
    +'<h2>Captures et productions</h2>'+gal
-   +sec("Liens",q.repo?'<a href="'+q.repo+'">Voir le dépôt GitHub</a>':"","le lien du dépôt GitHub de ce projet.")
+   +sec("Liens",q.repo?'<a href="'+q.repo+'">Voir le dépôt GitHub</a>':(q.local?"Projet réalisé en local, sans dépôt public.":(q.priv?"Dépôt GitHub privé.":"")),"le lien du dépôt GitHub de ce projet.")
    +'<div class="pd-nav">'+nav+'</div></div>';
  }
  function show(i){cur=i;pd.innerHTML=render(i);pd.classList.add("open");document.body.style.overflow="hidden";pd.scrollTop=0;var b=pd.querySelector("[data-pd=close]");if(b)b.focus()}
