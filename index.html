@@ -250,6 +250,15 @@ section.on>h2::before{background:var(--lemon);border-color:#111}
 #accueil>.stats{z-index:5}
 .stats b.grab{cursor:grabbing;z-index:30;color:var(--pink);text-shadow:3px 3px 0 #111}
 .stats b.six7{z-index:30;color:var(--pink);text-shadow:4px 4px 0 #111}
+.qa{margin:.7em 0}
+.qa b{font:800 15px var(--head)}
+.gal figure.missing .shot,.gal figure.missing figcaption{display:none}
+.gal figure:not(.missing) .ph{display:none}
+.ph b{font:800 15px var(--head);text-transform:uppercase}
+.ph span{margin:4px 0}
+.ph em{font-style:normal;font:700 13px var(--head);background:var(--lemon);border:2px solid #111;padding:0 8px}
+.gal-hint{display:none;margin-top:12px}
+.has-missing .gal-hint{display:block}
 </style>
 </head>
 <body>
@@ -300,6 +309,12 @@ section.on>h2::before{background:var(--lemon);border-color:#111}
 </main>
 
 <script>
+function shotErr(img){
+ var e=+img.getAttribute("data-e")||0,X=["png","jpg","webp"];
+ if(e<X.length-1){img.setAttribute("data-e",e+1);img.src=img.getAttribute("data-b")+"."+X[e+1];return}
+ if(img.classList.contains("pthumb")){img.remove();return}
+ var f=img.closest("figure");if(f){f.classList.add("missing");var d=f.closest(".pd-in");if(d)d.classList.add("has-missing")}
+}
 var NAMES=["","Initiation","Maîtrise partielle","Autonomie","Maîtrise avancée"];
 var C=[
  {id:"C1",t:"Développement",full:"Réaliser un développement d’application",lv:3,why:"Concevoir, coder et tester des applications."},
@@ -312,7 +327,7 @@ var C=[
 // Pour chaque projet, tu peux ajouter ces champs (tous optionnels) :
 //   ctx, contrib, demarche, diff, learn : un texte, ou une liste ["…","…"]
 //   j : {C1:"pourquoi ce projet prouve C1", …}   repo : "https://github.com/romcaro/…"
-//   imgs : [{src:"images/latice-1.png", cap:"Légende", alt:"Description"}, …]
+//   Les captures d’écran conseillées sont listées plus bas dans SHOTS : dépose les fichiers dans le dossier images/ (voir les noms indiqués).
 var P=[
  {id:"p-examap",t:"Examap – gestion des placements d’examen",k:"SAÉ en équipe de 4",d:"Automne 2026 · 2ᵉ année · en cours",tags:["React","Vite","Spring Boot","Hibernate","MariaDB","JavaScript","HTML/CSS"],c:["C1","C5","C6"],
   ctx:"SAÉ menée en équipe de quatre et toujours en cours de développement : l’application vise à automatiser le placement des étudiants dans les salles d’examen.",
@@ -389,7 +404,110 @@ var P=[
   b:["Topologies réseau virtuelles (routage, adressage IP, services réseau) conçues et testées avec Kathará.","Environnements applicatifs déployés et isolés avec Docker.","Scripts Bash pour automatiser des tâches d’administration."],
   todo:"une capture d’une topologie."}
 ];
+// Captures d’écran conseillées : ["nom-du-fichier (sans extension)", "ce qu’il faut montrer", "compétences prouvées"]
+// Dépose l’image dans le dossier images/ (.png, .jpg ou .webp) avec exactement ce nom : elle apparaît toute seule.
+var SHOTS={
+ latice:[
+  ["latice-1","Écran de jeu principal : plateau et tuiles du joueur","C1"],
+  ["latice-2","Une tuile en cours de glisser-déposer sur le plateau","C1"],
+  ["latice-3","Résultat de l’exécution des tests JUnit (barre verte)","C1"],
+  ["latice-4","Historique des commits GitHub ou graphique des contributeurs (Insights > Contributors)","C6"],
+  ["latice-5","Répartition des tâches ou planning de l’équipe, s’il en existe un (document, Trello, issues)","C5"]
+ ],
+ examap:[
+  ["examap-1","Page principale : le plan de salle avec les places attribuées","C1"],
+  ["examap-2","Le filtrage par groupes de TD/TP en action","C1"],
+  ["examap-3","Un composant React clé dans l’éditeur de code, ou l’arborescence du dossier front","C1"],
+  ["examap-4","Historique des commits ou contributeurs du dépôt GitHub montrant ta part frontend","C6"],
+  ["examap-5","Schéma de l’architecture front / back / base MariaDB, ou répartition des tâches de l’équipe","C5"]
+ ],
+ recettes:[
+  ["recettes-1","Page d’accueil avec la liste des recettes","C1"],
+  ["recettes-2","Connexion ou inscription, puis une page avec les favoris","C1"],
+  ["recettes-3","L’espace de commentaires sous une recette (et la modération administrateur si elle existe)","C1"],
+  ["recettes-4","Les tables de la base MySQL dans phpMyAdmin (structure et relations)","C4"],
+  ["recettes-5","Un extrait de code PHP avec une requête préparée (requête sécurisée)","C4"]
+ ],
+ tri:[
+  ["tri-1","Graphique matplotlib comparant les temps d’exécution des trois tris","C2"],
+  ["tri-2","Graphique de l’empreinte mémoire des trois tris","C2"],
+  ["tri-3","Extrait du code de mesure (tracemalloc et chronométrage)","C2"],
+  ["tri-4","Résultats avant et après optimisation du code, côte à côte","C2"]
+ ],
+ vgsales:[
+  ["vgsales-1","Schéma de la base : tables, clés primaires et clés étrangères","C4"],
+  ["vgsales-2","Script SQL de création des tables avec les contraintes d’intégrité","C4"],
+  ["vgsales-3","Une requête complexe (jointures, agrégation) avec son résultat dans SQLPad ou SSMS","C4"],
+  ["vgsales-4","Aperçu des données importées dans une table","C4"]
+ ],
+ sutom:[
+  ["sutom-1","Le menu en art ASCII dans le terminal","C1"],
+  ["sutom-2","Une partie en cours avec le retour visuel sur le placement des lettres","C1"],
+  ["sutom-3","Un extrait de code montrant le respect des contraintes (fonction sans break, continue ni return anticipé)","C2"],
+  ["sutom-4","Le document ou plan de répartition du travail entre vous deux, s’il existe","C5"]
+ ],
+ reseau:[
+  ["reseau-1","Schéma de la topologie réseau (machines, réseaux, adresses IP)","C3"],
+  ["reseau-2","Extrait d’un fichier lab.conf que tu as écrit","C3"],
+  ["reseau-3","Le lab Kathará lancé : terminaux des machines ouverts","C3"],
+  ["reseau-4","Un test qui prouve qu’un service fonctionne (ping, résolution DNS, accès web ou FTP, capture tcpdump)","C3"],
+  ["reseau-5","Un script Bash ou un conteneur Docker en fonctionnement (docker ps)","C3"]
+ ]
+};
+P.forEach(function(q){q.shots=SHOTS[q.id.slice(2)]||[]});
 var Q=["Qu’ai-je réalisé ?","Comment ai-je procédé ?","Quelles difficultés ai-je rencontrées, et comment les ai-je surmontées ?","Qu’ai-je appris ?","Quel est mon degré d’autonomie ?","Que dois-je encore améliorer ?"];
+
+// Analyse réflexive de chaque compétence : réalisé, procédé, difficultés, appris, autonomie, à améliorer
+var REFL={
+ C1:[
+  "J’ai développé plusieurs applications dans des langages différents : l’interface graphique JavaFX de Latice, le frontend React/Vite d’Examap, un site de recettes complet en PHP et le jeu Sutom en Python.",
+  "J’ai adapté mes outils à chaque projet (Java, JavaScript/React, PHP, Python). Les projets d’équipe (Latice, Examap) se sont faits via Git et GitHub, et les règles de Latice ont été fiabilisées par des tests unitaires JUnit. Le site de recettes a été construit progressivement, en suivant les TP dans l’ordre.",
+  "Sur Sutom, la logique de programmation a été la principale difficulté, d’autant que le cahier des charges imposait des contraintes strictes ; le projet a pu être mené à bien. Sur Examap, la liaison entre le front et le back a été le point délicat : nous nous sommes documentés et avons réglé les problèmes.",
+  "J’ai appris React sur Examap, les bases de PHP et du développement web côté serveur sur le site de recettes, et j’ai développé mes compétences en Python et en conception de jeu avec Sutom.",
+  "Niveau 3 (autonomie) : j’ai réalisé seul un site complet en PHP et je développe ma part d’une application en équipe en comprenant les enjeux du projet.",
+  "Terminer Examap et consolider mes acquis sur React."
+ ],
+ C2:[
+  "J’ai comparé trois algorithmes de tri (à bulles, par insertion, fusion) en mesurant leur temps d’exécution et leur consommation de mémoire sur des jeux de données de taille croissante, puis j’ai optimisé le code pour améliorer les résultats. J’ai aussi développé Sutom sous des contraintes algorithmiques strictes.",
+  "Nous étions deux et nous nous sommes réparti le code. En Python, nous avons mesuré les algorithmes avec tracemalloc et présenté les résultats en graphiques avec matplotlib, afin de comparer objectivement les solutions.",
+  "Les performances de l’ordinateur ont compliqué la réalisation des mesures. Sur Sutom, la logique de programmation sous contraintes (ni break, ni continue, ni return anticipé) a été exigeante.",
+  "J’ai appris à optimiser mon code afin d’obtenir de meilleurs résultats, et à m’appuyer sur des mesures plutôt que sur des impressions pour comparer des solutions.",
+  "Niveau 3 (autonomie) : je comprends pourquoi un algorithme est plus efficace qu’un autre (O(n²) face à O(n log n)) et je sais le vérifier par la mesure.",
+  "Approfondir le choix des structures de données et tester mes optimisations sur des volumes de données plus importants."
+ ],
+ C3:[
+  "J’ai configuré des labs réseau avec Kathará (en produisant un grand nombre de fichiers lab.conf), déployé des environnements avec Docker et écrit des scripts Bash pour automatiser des tâches.",
+  "Nous étions deux sur la SAÉ réseau. J’ai surtout travaillé sur la configuration des labs Kathará, en m’appuyant sur Docker et sur des scripts Bash pour déployer et automatiser.",
+  "Kathará et Docker m’ont posé des difficultés. Je les ai résolues en lisant la documentation de chaque outil et en m’aidant de l’IA.",
+  "J’ai appris à gérer et à configurer un réseau, de la définition de la topologie à la mise en place des services.",
+  "Niveau 2 (maîtrise partielle) : je sais mener ces configurations avec la documentation ou des exemples sous la main, mais je ne suis pas encore totalement autonome.",
+  "Gagner en autonomie sur Kathará et Docker, et approfondir la sécurisation des systèmes."
+ ],
+ C4:[
+  "J’ai participé à la création de la base de données vgsales et de ses données, et j’ai utilisé une base MySQL pour mon site de recettes, interrogée par des requêtes PHP sécurisées.",
+  "Pour vgsales, nous étions en groupe : j’ai fortement participé à la création de la base et des données, avec Visual Studio Code, SQL Server Management Studio et SQLPad. Pour le site de recettes, j’ai suivi les TP dans l’ordre.",
+  "Je n’ai pas rencontré de difficulté particulière sur vgsales, et seulement quelques problèmes ponctuels, résolus directement, sur le site de recettes.",
+  "J’ai appris à gérer une base de données et à organiser les données de façon cohérente.",
+  "Niveau 3 (autonomie) : je sais créer et interroger une base seul, et je comprends l’intérêt d’organiser correctement les données.",
+  "Approfondir l’administration des bases de données (droits, sauvegardes, performances), au-delà de la création et de l’interrogation."
+ ],
+ C5:[
+  "J’ai participé à des projets menés en équipe sur la durée : Latice (équipe de trois), Examap (équipe de quatre, en cours) et Sutom (binôme), en m’organisant avec mes coéquipiers.",
+  "Sur Sutom, nous nous sommes organisés selon une démarche de gestion de projet, en répartissant le travail entre nous deux. Sur Latice et Examap, le travail a été réparti entre les membres de l’équipe.",
+  "La gestion du temps et de la quantité de travail a été ma principale difficulté, notamment sur Latice.",
+  "J’ai appris à mieux gérer mon temps et la quantité de travail à fournir.",
+  "Niveau 2 (maîtrise partielle) : je sais organiser mon travail avec des repères et l’aide de l’équipe, mais ce n’est pas encore une compétence que je maîtrise pleinement.",
+  "La gestion de projet est mon principal axe de progrès : planifier, répartir et suivre l’avancement de façon plus rigoureuse."
+ ],
+ C6:[
+  "J’ai travaillé en équipe sur la plupart de mes SAÉ : Latice (trois personnes), Examap (quatre personnes), le benchmark de tri, Sutom et la SAÉ réseau (en binôme), ainsi que vgsales (en groupe).",
+  "Nous avons utilisé Git et GitHub pour partager le code (Latice, Examap) et nous nous sommes réparti le travail : sur Examap, je me concentre sur le frontend, tandis que le reste de l’équipe prend en charge le reste de l’application.",
+  "Sur Latice, le travail à plusieurs sur le même dépôt a causé des problèmes de commits, résolus en équipe. Sur Examap, la liaison entre le front et le back a demandé de nous accorder entre membres de l’équipe.",
+  "J’ai appris à collaborer avec Git et GitHub et à m’accorder avec les autres sur ce que chacun développe.",
+  "Niveau 3 (autonomie) : je tiens ma part du travail dans une équipe et je comprends comment les contributions de chacun s’assemblent.",
+  "Mieux anticiper les problèmes de coordination (commits, communication entre front et back) pour ne plus les subir."
+ ]
+};
 
 function lvl(n){
  var h='<span class="lvl" role="img" aria-label="Niveau '+n+' sur 4">';
@@ -404,11 +522,11 @@ C.forEach(function(x){
  g+='<a class="g" href="#'+x.id+'" data-open="'+x.id+'"><span>'+x.id+' '+x.t+'</span>'+lvl(x.lv)+'</a>';
  var proofs=P.filter(function(q){return q.c.indexOf(x.id)>-1}).map(function(q){return '<li><a href="#'+q.id+'" data-open="'+q.id+'">'+q.t+'</a> <span class="meta">('+q.k+')</span></li>'}).join("");
  c+=acc(x.id,'<h3>'+x.id+' – '+x.full+'</h3>'+lvl(x.lv)+'<span class="lvname">Niveau '+x.lv+' : '+NAMES[x.lv]+'</span>',
-  '<p>'+x.why+'</p><h4>Preuves</h4><ul>'+proofs+'</ul><h4>Analyse réflexive</h4><ul>'+Q.map(function(q){return '<li>'+q+'</li>'}).join("")+'</ul><p class="todo">À compléter : mes réponses à ces questions pour cette compétence.</p>',"comp");
+  '<p>'+x.why+'</p><h4>Preuves</h4><ul>'+proofs+'</ul><h4>Analyse réflexive</h4>'+Q.map(function(q,i){return '<p class="qa"><b>'+q+'</b><br>'+REFL[x.id][i]+'</p>'}).join(""),"comp");
 });
 P.forEach(function(q){
  p+='<div class="pr" data-c="'+q.c.join(" ")+'" data-tags="|'+q.tags.join("|")+'|"><div class="in">'+acc(q.id,'<h3>'+q.t+'</h3><span class="badges">'+q.c.map(function(k){return '<span>'+k+'</span>'}).join("")+'</span><span class="meta">'+q.k+' · '+q.d+'</span>',
-  '<div class="tags">'+q.tags.map(function(t){return '<span>'+t+'</span>'}).join("")+'</div><p>'+q.s+'</p><ul>'+q.b.map(function(b){return '<li>'+b+'</li>'}).join("")+'</ul>'+(q.repo?'<p><a href="'+q.repo+'">Dépôt GitHub →</a></p>':'')+(q.todo?'<p class="todo">À compléter : '+q.todo+'</p>':'')+(q.imgs&&q.imgs.length?'<img class="pthumb" src="'+q.imgs[0].src+'" alt="'+(q.imgs[0].alt||q.imgs[0].cap||q.t)+'" data-detail="'+q.id+'" loading="lazy">':'')+'<p><button type="button" class="chip" data-detail="'+q.id+'">Voir le projet en détail →</button></p>')+'</div></div>';
+  '<div class="tags">'+q.tags.map(function(t){return '<span>'+t+'</span>'}).join("")+'</div><p>'+q.s+'</p><ul>'+q.b.map(function(b){return '<li>'+b+'</li>'}).join("")+'</ul>'+(q.repo?'<p><a href="'+q.repo+'">Dépôt GitHub →</a></p>':'')+(q.todo?'<p class="todo">À compléter : '+q.todo+'</p>':'')+(q.shots&&q.shots.length?'<img class="pthumb" src="images/'+q.shots[0][0]+'.png" data-b="images/'+q.shots[0][0]+'" data-e="0" onerror="shotErr(this)" alt="" data-detail="'+q.id+'">':'')+'<p><button type="button" class="chip" data-detail="'+q.id+'">Voir le projet en détail →</button></p>')+'</div></div>';
 });
 document.getElementById("gauges").innerHTML=g;
 document.getElementById("comps").innerHTML=c;
@@ -644,8 +762,9 @@ addEventListener("scroll",function(){top_.classList.toggle("show",scrollY>700)},
  function sec(t,v,hint){return '<h2>'+t+'</h2>'+(v?arr(v):'<p class="todo">À compléter : '+hint+'</p>')}
  function render(i){
   var q=P[i],nav='<button type="button" data-pd="prev">‹ Précédent</button><button type="button" data-pd="next">Suivant ›</button>';
-  var gal=q.imgs&&q.imgs.length?'<div class="gal">'+q.imgs.map(function(m,k){var a=m.alt||m.cap||q.t;return '<figure><button type="button" class="shot" data-lb="'+k+'" aria-label="Agrandir : '+a+'"><img src="'+m.src+'" alt="'+a+'" loading="lazy"></button>'+(m.cap?'<figcaption>'+m.cap+'</figcaption>':'')+'</figure>'}).join("")+'</div>':
-   '<div class="gal"><div class="ph">Capture à ajouter<code>images/'+slug(q)+'-1.png</code></div><div class="ph">Capture à ajouter<code>images/'+slug(q)+'-2.png</code></div></div><p class="todo">À compléter : mettre les images dans le dossier <b>images/</b> du site, puis les déclarer dans le champ <b>imgs</b> de ce projet.</p>';
+  var gal=q.shots.length?'<div class="gal">'+q.shots.map(function(m){
+   var f="images/"+m[0],pv=m[2]?'Prouve '+m[2]:'';
+   return '<figure><button type="button" class="shot" data-lb aria-label="Agrandir : '+m[1]+'"><img src="'+f+'.png" data-b="'+f+'" data-e="0" onerror="shotErr(this)" alt="'+m[1]+'" loading="lazy"></button><div class="ph"><b>Capture à ajouter</b><span>'+m[1]+'</span><em>'+pv+'</em><code>'+f+'.png</code></div><figcaption>'+m[1]+(pv?' · '+pv:'')+'</figcaption></figure>'}).join("")+'</div><p class="meta gal-hint">Dépose les fichiers dans le dossier images/ avec le nom indiqué (.png, .jpg ou .webp) : ils apparaissent automatiquement.</p>':'<p class="todo">À compléter : captures d’écran de ce projet.</p>';
   var comps=q.c.map(function(id){var x=C.filter(function(z){return z.id==id})[0];return '<li><a href="#'+id+'" data-open="'+id+'">'+id+' – '+x.full+'</a> : '+((q.j&&q.j[id])||'<span class="todo">à compléter : pourquoi ce projet prouve cette compétence</span>')+'</li>'}).join("");
   return '<div class="pd-bar"><button type="button" data-pd="close">← Retour aux projets</button><span class="sp"></span>'+nav+'</div><div class="pd-in"><p class="meta">'+q.k+' · '+q.d+'</p><h1>'+q.t+'</h1><div class="tags">'+q.tags.map(function(t){return '<span>'+t+'</span>'}).join("")+'</div><p class="lead">'+q.s+'</p>'
    +'<h2>Points clés</h2><ul>'+q.b.map(function(b){return '<li>'+b+'</li>'}).join("")+'</ul>'
@@ -667,10 +786,14 @@ addEventListener("scroll",function(){top_.classList.toggle("show",scrollY>700)},
  }
  function go(i){location.hash="projet-"+slug(P[i]);onHash()}
  function closeDetail(){var id=cur>-1?P[cur].id:null;location.hash="projets";onHash();if(id)setTimeout(function(){var a=document.getElementById(id);if(a)a.scrollIntoView({block:"center"})},60)}
- function openLb(k){li=k;var m=P[cur].imgs[k],one=P[cur].imgs.length<2;lb.querySelector("img").src=m.src;lb.querySelector("img").alt=m.alt||m.cap||"";lb.querySelector("p").textContent=m.cap||"";
-  lb.querySelectorAll("[data-lbx=prev],[data-lbx=next]").forEach(function(b){b.style.display=one?"none":""});lb.classList.add("open")}
+ function shots(){return [].slice.call(pd.querySelectorAll("figure:not(.missing) .shot img"))}
+ function openLb(k){
+  var L=shots();if(!L.length||k<0)return;li=k;var im=L[k],fc=im.closest("figure").querySelector("figcaption");
+  lb.querySelector("img").src=im.src;lb.querySelector("img").alt=im.alt;lb.querySelector("p").textContent=fc?fc.textContent:"";
+  lb.querySelectorAll("[data-lbx=prev],[data-lbx=next]").forEach(function(b){b.style.display=L.length<2?"none":""});lb.classList.add("open");
+ }
  function closeLb(){lb.classList.remove("open")}
- function stepLb(d){var n=P[cur].imgs.length;openLb((li+d+n)%n)}
+ function stepLb(d){var n=shots().length;openLb((li+d+n)%n)}
  pd.addEventListener("click",function(e){
   var o=e.target.closest("[data-open]");
   if(o){history.replaceState(null,"","#"+o.getAttribute("data-open"));hide()}
@@ -680,7 +803,7 @@ addEventListener("scroll",function(){top_.classList.toggle("show",scrollY>700)},
   if(d){var i=find(d.getAttribute("data-detail").slice(2));if(i>-1){back=d;go(i)}return}
   var p=e.target.closest("[data-pd]");
   if(p){var k=p.getAttribute("data-pd");k=="close"?closeDetail():go((cur+(k=="next"?1:P.length-1))%P.length);return}
-  var l=e.target.closest("[data-lb]");if(l){openLb(+l.getAttribute("data-lb"));return}
+  var l=e.target.closest("[data-lb]");if(l){openLb(shots().indexOf(l.querySelector("img")));return}
   var x=e.target.closest("[data-lbx]");
   if(x){var z=x.getAttribute("data-lbx");z=="close"?closeLb():stepLb(z=="next"?1:-1);return}
   if(e.target==lb)closeLb();
