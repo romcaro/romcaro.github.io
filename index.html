@@ -1103,7 +1103,7 @@ addEventListener("scroll",function(){top_.classList.toggle("show",scrollY>700)},
   var ctrl=bj.querySelector("#bj-ctrl");
   if(state==="bet"){
    if(bank<=0&&bet===0){
-    ctrl.innerHTML='<button type="button" class="bj-btn go" data-bj="refill">Renflouer (+500 €)</button>';
+    ctrl.innerHTML='<p class="bj-empty">Caisse vide — travaille à l’Agence d’intérim pour renflouer.</p>';
     return;
    }
    var chips=[10,25,50,100].map(function(v){
@@ -1315,7 +1315,7 @@ addEventListener("scroll",function(){top_.classList.toggle("show",scrollY>700)},
  function renderCtrl(){
   var ctrl=rl.querySelector("#rl-ctrl");
   if(bank<=0&&bet===0){
-   ctrl.innerHTML='<button type="button" class="bj-btn go" data-rl="refill"'+(spinning?' disabled':'')+'>Renflouer (+500 €)</button>';
+   ctrl.innerHTML='<p class="bj-empty">Caisse vide — travaille à l’Agence d’intérim pour renflouer.</p>';
    return;
   }
   var chips=[10,25,50,100].map(function(v){
