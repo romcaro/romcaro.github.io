@@ -407,6 +407,9 @@ section>h2.node-lit::before{background:#e6a800!important;border-color:#111!impor
 .wk-pick{width:100%;font-size:20px!important;padding:16px!important;margin-bottom:8px}
 .wk-pause{text-align:center;padding:20px 0}
 .wk-pause h4{font:900 22px var(--head);text-transform:uppercase;margin:0 0 8px}
+.ad-unlock{position:absolute;top:4px;right:6px;background:none;border:none;font-size:14px;cursor:pointer;padding:2px 4px;opacity:.5;transition:opacity .2s}
+.ad-unlock:hover{opacity:1}
+.ad-unlock[disabled]{opacity:1;color:#2ecc71;cursor:default}
 </style>
 </head>
 <body>
@@ -782,7 +785,7 @@ var ST=[
  {n:"BUT 1",t:"Les bases",x:"Première année : je pose les bases avec mes premiers projets de développement (Latice, Sutom), d’algorithmique (benchmark de tri) et de bases de données (vgsales).",p:["p-latice","p-tri","p-vgsales","p-sutom","p-reseau"]},
  {n:"BUT 2",t:"En cours",x:"Deuxième année : je passe à des applications web complètes (Examap, plateforme de recettes) tout en poursuivant l’administration de réseaux et de systèmes.",p:["p-examap","p-recettes","p-reseau"]},
  {n:"BUT GEII",t:"Prochaine étape",x:"Réorientation prévue l’année prochaine vers un BUT GEII : une approche plus concrète, où l’électronique complète les compétences informatiques acquises.",p:[]},
- {n:"Ingénieur",t:"Objectif",x:"Obtenir un diplôme d’ingénieur, en m’appuyant sur ce double socle informatique et électronique.",p:[]}
+ {n:"Ingénieur",t:"Objectif",x:"Obtenir un diplôme d’ingénieur, en m’appuyant sur ce double socle informatique et électronique.",p:[],admin:true}
 ];
 var si=1,stEl=document.getElementById("steps"),spEl=document.getElementById("spanel");
 stEl.innerHTML=ST.map(function(x,k){return '<button type="button" role="tab" data-step="'+k+'"><i></i>'+x.n+'<small>'+x.t+'</small></button>'}).join("");
@@ -790,10 +793,11 @@ function showStep(i){
  si=i;var x=ST[i];
  stEl.querySelectorAll("button").forEach(function(b,k){b.setAttribute("aria-selected",k==i);b.classList.toggle("done",k<=i)});
  var links=x.p.map(function(id){var q=P.filter(function(z){return z.id==id})[0];return '<a href="#'+id+'" data-open="'+id+'">'+q.t+'</a>'}).join(", ");
- spEl.innerHTML='<h3>'+x.n+' – '+x.t+'</h3><p>'+x.x+'</p>'+(links?'<p class="meta">Projets liés : '+links+'</p>':'');
+ spEl.innerHTML='<h3>'+x.n+' – '+x.t+'</h3><p>'+x.x+'</p>'+(x.admin?'<button type="button" class="ad-unlock" title="Déverrouiller l’accès administrateur roulette">🔓</button>':'')+(links?'<p class="meta">Projets liés : '+links+'</p>':'');
  spEl.classList.remove("swap");void spEl.offsetWidth;spEl.classList.add("swap");
 }
 stEl.addEventListener("click",function(e){var b=e.target.closest("[data-step]");if(b)showStep(+b.getAttribute("data-step"))});
+spEl.addEventListener("click",function(e){if(e.target.closest(".ad-unlock")){adminUnlocked=true;e.target.textContent="Déverrouillé";e.target.disabled=true;e.target.title="Accès administrateur activé"}});
 showStep(1);
 
 // Radar des compétences
@@ -1428,7 +1432,7 @@ addEventListener("scroll",function(){top_.classList.toggle("show",scrollY>700)},
  }
 
  // ===== Panneau administrateur : 4 clics sur le rond jaune du centre de la roue =====
- var W=[],adOpen=false,hubClicks=0,hubTimer=null,adPrev=null;
+ var W=[],adOpen=false,hubClicks=0,hubTimer=null,adPrev=null,adminUnlocked=false;
  (function(){
   var ok=null;
   try{var sv=JSON.parse(localStorage.getItem("rl-weights"));if(Array.isArray(sv)&&sv.length===37&&sv.every(function(v){return typeof v==="number"&&isFinite(v)&&v>=0}))ok=sv}catch(e){}
@@ -1516,7 +1520,7 @@ addEventListener("scroll",function(){top_.classList.toggle("show",scrollY>700)},
   saveW();refreshAd(null);
  }
  function openAd(){
-  if(adOpen||!isOpen||spinning)return;
+  if(adOpen||!isOpen||spinning||!adminUnlocked)return;
   adOpen=true;adPrev=document.activeElement;
   buildAd();adm.querySelector("#ad-simres").textContent="";
   adm.classList.add("open");adm.querySelector(".ad-box").focus();
