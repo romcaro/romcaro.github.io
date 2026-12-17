@@ -259,6 +259,154 @@ section.on>h2::before{background:var(--lemon);border-color:#111}
 .ph em{font-style:normal;font:700 13px var(--head);background:var(--lemon);border:2px solid #111;padding:0 8px}
 .gal-hint{display:none;margin-top:12px}
 .has-missing .gal-hint{display:block}
+
+/* ===== Easter Egg Blackjack & Puces de progression ===== */
+.node-btn{position:absolute;left:-50px;top:50%;margin-top:-12px;width:24px;height:24px;padding:0;border:0;background:transparent;cursor:pointer;z-index:2}
+.node-btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+section>h2.node-lit::before{background:#e6a800!important;border-color:#111!important;box-shadow:inset 2px 2px 0 rgba(0,0,0,.3)}
+@media(max-width:720px){.node-btn{left:-34px;width:18px;height:18px;margin-top:-9px}}
+
+.bj{position:fixed;inset:0;z-index:35;display:none;align-items:center;justify-content:center;background:rgba(17,17,17,.86);padding:14px}
+.bj.open{display:flex}
+.bj-box{background:var(--mask);color:var(--ink);border:4px solid #111;box-shadow:8px 8px 0 var(--pink);padding:18px;width:min(95vw,520px);max-height:94vh;overflow-y:auto;animation:rise .35s both}
+.bj-box:focus{outline:none}
+.bj-head{display:flex;align-items:center;gap:10px;border-bottom:3px solid #111;padding-bottom:10px;margin-bottom:12px}
+.bj-head h3{margin:0;font:900 22px var(--head);text-transform:uppercase;background:var(--lemon);border:2px solid #111;padding:2px 10px;box-shadow:3px 3px 0 #111;transform:rotate(-1deg)}
+.bj-bank{margin-left:auto;font:800 16px var(--head);background:#111;color:var(--lemon);padding:4px 10px;font-variant-numeric:tabular-nums}
+.bj-close{font:800 15px var(--head);background:var(--pink);color:#111;border:2px solid #111;box-shadow:2px 2px 0 #111;padding:3px 10px;cursor:pointer}
+.bj-table{background:#196f3d;border:3px solid #111;box-shadow:inset 0 0 0 3px rgba(255,255,255,.12);padding:14px;margin-bottom:12px;color:#fff}
+.bj-zone{margin-bottom:12px}
+.bj-zone:last-child{margin-bottom:0}
+.bj-lbl{font:700 13px var(--head);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px;display:flex;justify-content:space-between;color:#fff2a8}
+.bj-cards{display:flex;flex-wrap:wrap;gap:8px;min-height:74px;align-items:center}
+.card{width:50px;height:72px;background:#fff;color:#111;border:3px solid #111;box-shadow:3px 3px 0 #111;display:flex;flex-direction:column;justify-content:space-between;padding:4px 6px;font:800 16px/1 var(--head);animation:rise .25s both}
+.card.red{color:#d90429}
+.card.back{background:repeating-linear-gradient(45deg,var(--pink),var(--pink) 6px,#111 6px,#111 12px);color:transparent}
+.card span:last-child{align-self:flex-end;font-size:18px}
+.bj-msg{font:800 15px var(--head);text-align:center;background:#fff;border:3px solid #111;padding:8px;margin-bottom:12px;min-height:2.4em;display:flex;align-items:center;justify-content:center}
+.bj-ctrl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+.bj-btn{font:800 14px var(--head);background:var(--lemon);color:#111;border:3px solid #111;box-shadow:3px 3px 0 #111;padding:6px 14px;cursor:pointer;text-transform:uppercase;transition:transform .1s,box-shadow .1s}
+.bj-btn:hover:not(:disabled){transform:translate(-1px,-1px);box-shadow:4px 4px 0 #111}
+.bj-btn:active:not(:disabled){transform:translate(2px,2px);box-shadow:0 0 0 #111}
+.bj-btn:disabled{opacity:.45;cursor:not-allowed}
+.bj-btn.act{background:var(--sky)}
+.bj-btn.go{background:var(--mint)}
+.bj-bet-info{width:100%;text-align:center;font:700 14px var(--head);margin-bottom:4px}
+
+/* ===== Easter Egg Roulette ===== */
+.rl{position:fixed;inset:0;z-index:36;display:none;align-items:center;justify-content:center;background:rgba(17,17,17,.86);padding:14px}
+.rl.open{display:flex}
+.rl-box{background:var(--mask);color:var(--ink);border:4px solid #111;box-shadow:8px 8px 0 var(--pink);padding:18px;width:min(95vw,560px);max-height:94vh;overflow-y:auto;animation:rise .35s both}
+.rl-box:focus{outline:none}
+.rl-head{display:flex;align-items:center;gap:10px;border-bottom:3px solid #111;padding-bottom:10px;margin-bottom:12px}
+.rl-head h3{margin:0;font:900 22px var(--head);text-transform:uppercase;background:var(--mint);border:2px solid #111;padding:2px 10px;box-shadow:3px 3px 0 #111;transform:rotate(-1deg)}
+.rl-bank{margin-left:auto;font:800 16px var(--head);background:#111;color:var(--lemon);padding:4px 10px;font-variant-numeric:tabular-nums}
+.rl-close{font:800 15px var(--head);background:var(--pink);color:#111;border:2px solid #111;box-shadow:2px 2px 0 #111;padding:3px 10px;cursor:pointer}
+.rl-stage{display:flex;flex-direction:column;align-items:center;background:#196f3d;border:3px solid #111;box-shadow:inset 0 0 0 3px rgba(255,255,255,.12);padding:14px;margin-bottom:12px;position:relative}
+.rl-wheel-wrap{position:relative;width:236px;height:236px;display:flex;align-items:center;justify-content:center}
+.rl-wheel-wrap canvas{width:236px;height:236px;display:block;border-radius:50%;border:4px solid #111;box-shadow:0 6px 0 #111}
+.rl-ptr{position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:12px solid transparent;border-right:12px solid transparent;border-top:22px solid var(--lemon);filter:drop-shadow(0 3px 0 #111);z-index:2}
+.rl-res{margin-top:10px;font:900 16px var(--head);text-transform:uppercase;padding:3px 12px;border:2px solid #111;background:#fff;color:#111;min-height:2em;display:flex;align-items:center;gap:8px}
+.rl-dot{display:inline-block;width:14px;height:14px;border:2px solid #111}
+.rl-msg{font:800 15px var(--head);text-align:center;background:#fff;border:3px solid #111;padding:8px;margin-bottom:12px;min-height:2.4em;display:flex;align-items:center;justify-content:center}
+.rl-bets{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.rl-bet{font:800 13px var(--head);text-transform:uppercase;border:3px solid #111;box-shadow:3px 3px 0 #111;padding:8px 6px;cursor:pointer;background:#fff;color:#111;display:flex;flex-direction:column;align-items:center;gap:2px;transition:transform .1s,box-shadow .1s}
+.rl-bet:hover:not(:disabled){transform:translate(-1px,-1px);box-shadow:4px 4px 0 #111}
+.rl-bet:disabled{opacity:.5;cursor:not-allowed}
+.rl-bet.sel{outline:3px solid var(--trace);outline-offset:2px;transform:translate(1px,1px);box-shadow:1px 1px 0 #111}
+.rl-bet[data-b=red]{background:#ff5c5c;color:#111}
+.rl-bet[data-b=black]{background:#1f1f1f;color:#fff}
+.rl-bet[data-b=zero]{background:var(--mint);color:#111}
+.rl-bet small{font:700 11px var(--head);opacity:.85}
+.rl-num-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin-bottom:10px;font:700 14px var(--head)}
+.rl-num-row input{width:68px;font:800 15px var(--head);padding:4px 8px;border:3px solid #111;background:#fff;color:#111;text-align:center}
+.rl-ctrl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+
+.plogo{display:flex;align-items:center;justify-content:center;flex:none;width:56px;height:56px;border:3px solid #111;box-shadow:3px 3px 0 #111;overflow:hidden;transform:rotate(-2deg)}
+.plogo.big{width:96px;height:96px;margin-bottom:14px;box-shadow:5px 5px 0 #111}
+.plogo img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.plogo b{font:900 22px var(--head);color:#111;display:none}
+.plogo.big b{font-size:38px}
+.plogo.nologo img{display:none}
+.plogo.nologo b{display:block}
+.ad{position:fixed;inset:0;z-index:38;display:none;align-items:center;justify-content:center;background:rgba(17,17,17,.88);padding:12px}
+.ad.open{display:flex}
+.ad-box{background:#fff;color:#111;border:4px solid #111;box-shadow:8px 8px 0 var(--orange);width:min(96vw,640px);max-height:94vh;overflow-y:auto;padding:16px;animation:rise .3s both}
+.ad-box:focus{outline:none}
+.ad-head{display:flex;align-items:center;gap:10px;border-bottom:3px solid #111;padding-bottom:10px;margin-bottom:10px}
+.ad-head h3{margin:0;font:900 20px var(--head);text-transform:uppercase;background:var(--orange);border:2px solid #111;padding:2px 10px;box-shadow:3px 3px 0 #111;transform:rotate(-1deg)}
+.ad-head .rl-close{margin-left:auto}
+.ad-note{margin:0 0 6px;font:600 14px var(--head);color:var(--mute)}
+.ad-box h4{margin:16px 0 6px;font:900 15px var(--head);text-transform:uppercase}
+.ad-row{display:grid;grid-template-columns:110px 1fr 70px;align-items:center;gap:10px;margin:6px 0;font:800 14px var(--head)}
+.ad-lab{display:flex;align-items:center;gap:6px}
+.ad-lab i{width:14px;height:14px;border:2px solid #111;display:inline-block}
+.ad-row output{text-align:right;font-variant-numeric:tabular-nums}
+.ad-row input[type=range]{width:100%;accent-color:#111}
+.ad-presets{display:flex;flex-wrap:wrap;gap:8px}
+.ad-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.ad-cell{display:flex;flex-direction:column;border:2px solid #111;background:#fff9d6;padding:4px;gap:2px}
+.ad-n{color:#fff;text-align:center;font:900 13px var(--head);padding:0 4px}
+.ad-cell input{width:100%;font:800 14px var(--head);border:2px solid #111;padding:2px 4px;text-align:center;background:#fff;color:#111}
+.ad-cell small{text-align:center;font:700 11px var(--head);color:var(--mute)}
+.ad-box button{font:800 13px var(--head);background:var(--lemon);color:#111;border:3px solid #111;box-shadow:3px 3px 0 #111;padding:4px 12px;cursor:pointer;transition:transform .1s,box-shadow .1s}
+.ad-box button:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 #111}
+.ad-box .rl-close{background:var(--pink)}
+.ad-sim{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px;font:700 14px var(--head)}
+.ad-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:14px}
+.ad-warn{display:none;background:#fff;border:3px dashed #111;padding:6px 10px;margin:8px 0 0;font:700 13px var(--head)}
+@media(max-width:560px){.ad-row{grid-template-columns:92px 1fr 58px}}
+.bj-work,.rl-work{font:800 12px var(--head);background:var(--lemon);color:#111;border:2px solid #111;box-shadow:2px 2px 0 #111;padding:3px 8px;cursor:pointer}
+.bj-work:hover,.rl-work:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 #111}
+.wk{position:fixed;inset:0;z-index:37;display:none;align-items:center;justify-content:center;background:rgba(17,17,17,.9);padding:12px}
+.wk.open{display:flex}
+.wk-box{background:var(--mask);color:#111;border:4px solid #111;box-shadow:8px 8px 0 var(--sky);width:min(96vw,620px);max-height:94vh;overflow-y:auto;padding:16px;animation:rise .3s both}
+.wk-box:focus{outline:none}
+.wk-head{display:flex;align-items:center;gap:10px;border-bottom:3px solid #111;padding-bottom:10px;margin-bottom:10px}
+.wk-head h3{margin:0;font:900 20px var(--head);text-transform:uppercase;background:var(--sky);border:2px solid #111;padding:2px 10px;box-shadow:3px 3px 0 #111;transform:rotate(-1deg)}
+.wk-bank{margin-left:auto;font:800 16px var(--head);background:#111;color:var(--lemon);padding:4px 10px;font-variant-numeric:tabular-nums}
+.wk-x{font:800 15px var(--head);background:var(--pink);color:#111;border:2px solid #111;box-shadow:2px 2px 0 #111;padding:3px 10px;cursor:pointer}
+.wk-fat{display:flex;align-items:center;gap:10px;font:800 13px var(--head);margin-bottom:12px}
+.wk-bar{flex:1;height:14px;border:3px solid #111;background:#fff}
+.wk-bar i{display:block;height:100%;width:0;background:var(--orange);transition:width .3s}
+#wk-main button{font:800 14px var(--head);background:var(--lemon);color:#111;border:3px solid #111;box-shadow:3px 3px 0 #111;padding:5px 12px;cursor:pointer;transition:transform .1s,box-shadow .1s}
+#wk-main button:hover:not(:disabled){transform:translate(-1px,-1px);box-shadow:4px 4px 0 #111}
+#wk-main button:disabled{opacity:.5;cursor:not-allowed}
+#wk-main input[type=text],#wk-main input[type=number]{font:800 16px var(--head);border:3px solid #111;padding:5px 8px;background:#fff;color:#111;width:100%;max-width:360px;margin:8px 8px 8px 0}
+.wk-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+#wk-main .wk-card{text-align:left;font:600 14px var(--text);background:#fff;display:flex;flex-direction:column;gap:4px;padding:10px}
+.wk-card b{font:900 16px var(--head)}
+.wk-card small{font:700 12px var(--head);color:var(--mute)}
+.wk-tip{font:600 13px var(--head);color:var(--mute);margin:10px 0 0}
+.wk-top{display:flex;align-items:center;gap:10px;margin-bottom:8px;font:800 14px var(--head)}
+.wk-top span{margin-left:auto}
+.wk-flash{min-height:1.6em;font:900 16px var(--head)}
+.wk-flash.ok{color:#0a7a3d}.wk-flash.ko{color:#c1121f}
+.wk-q{font:800 15px var(--head);margin:6px 0}
+.wk-cv{display:block;border:3px solid #111;max-width:100%}
+.wk-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:330px;margin-bottom:10px}
+#wk-main .wk-tiles button{font-size:30px;padding:8px 0;background:#fff}
+#wk-main .wk-tiles button[aria-pressed=true]{background:var(--pink);transform:translate(1px,1px)}
+.wk-scatter{border:3px solid #111;background:#fff;padding:8px;font-size:22px;line-height:2;margin-bottom:6px}
+.wk-run{position:relative;height:150px;border:3px dashed #111;background:#fff}
+.wk-robot{position:absolute;left:10px;top:10px;transition:left .15s,top .15s}
+.wk-sl{position:relative;padding-top:24px;margin-bottom:10px}
+.wk-sl i{position:absolute;top:0;width:16px;height:16px;margin-left:-8px;border:3px solid #111;background:var(--pink);transform:rotate(45deg)}
+.wk-sl input{width:100%;accent-color:#111}
+.wk-code{font:700 15px ui-monospace,Menlo,Consolas,monospace;background:#111;color:#cfd8dc;padding:12px;margin:6px 0;white-space:pre-wrap;word-break:break-all}
+.wk-code .ok{color:#7cf2c0}.wk-code .ko{color:#fff;background:#c1121f}
+.wk-rule{font:800 14px var(--head);background:#fff;border:3px solid #111;padding:6px 10px;margin-bottom:10px}
+.wk-rule.chg{background:var(--pink)}
+.wk-pk{font-size:72px;line-height:1.1;text-align:center;border:3px solid #111;background:#fff;margin-bottom:6px}
+.wk-tbar{height:10px;border:2px solid #111;background:#fff;margin-bottom:10px}
+.wk-tbar i{display:block;height:100%;width:100%;background:var(--orange)}
+.wk-bins{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#wk-main .wk-bins button{padding:14px 0;font-size:18px}
+.wk-sum{font:700 15px ui-monospace,Menlo,Consolas,monospace;background:#fff;border:3px solid #111;padding:10px;margin:6px 0;max-width:220px;text-align:right}
+.wk-ore{font:900 28px var(--head);margin:6px 0}
+.wk-pick{width:100%;font-size:20px!important;padding:16px!important;margin-bottom:8px}
+.wk-pause{text-align:center;padding:20px 0}
+.wk-pause h4{font:900 22px var(--head);text-transform:uppercase;margin:0 0 8px}
 </style>
 </head>
 <body>
@@ -282,8 +430,8 @@ section.on>h2::before{background:var(--lemon);border-color:#111}
 
 <section id="parcours">
   <h2>Parcours et projet professionnel</h2>
-  <p>Je suis en deuxième année de BUT Informatique. J’y ai travaillé le développement (Java, Python, PHP, React), les bases de données, les réseaux et l’administration Linux, surtout à travers des SAÉ menées en équipe.</p>
-  <p>Mon objectif est de devenir ingénieur. Le BUT Informatique m’a donné de solides bases en développement, en bases de données et en réseaux, mais j’ai envie d’une approche plus concrète : c’est pourquoi je compte me réorienter l’année prochaine vers un BUT GEII, où l’électronique vient compléter l’informatique.</p>
+  <p>Au lycée, j’ai suivi la spécialité NSI et elle m’a plu : j’ai donc voulu continuer dans cette voie en BUT Informatique, où je suis aujourd’hui en deuxième année. J’y ai travaillé le développement (Java, Python, PHP, React), les bases de données, les réseaux et l’administration Linux, surtout à travers des SAÉ menées en équipe.</p>
+  <p>Mon objectif est de devenir ingénieur. Le BUT Informatique m’a donné de solides bases, mais avec le recul je me rends compte qu’il me manque de la manipulation, que je pense trouver en BUT GEII, où l’électronique vient compléter l’informatique. Je compte donc m’y réorienter l’année prochaine ; le choix de l’école d’ingénieurs viendra dans un second temps.</p>
   <div class="steps" id="steps" role="tablist" aria-label="Mon parcours"></div>
   <div class="step-panel" id="spanel" role="tabpanel" aria-live="polite"></div>
 </section>
@@ -309,6 +457,16 @@ section.on>h2::before{background:var(--lemon);border-color:#111}
 </main>
 
 <script>
+function logoErr(img){
+ var e=+img.getAttribute("data-e")||0,X=["png","svg","jpg","webp"];
+ if(e<X.length-1){img.setAttribute("data-e",e+1);img.src=img.getAttribute("data-b")+"."+X[e+1];return}
+ var w=img.closest(".plogo");if(w)w.classList.add("nologo");
+}
+function logoHtml(q,big){
+ var i=P.indexOf(q),f="images/"+q.id.slice(2)+"-logo",c=["--pink","--sky","--mint","--lemon","--lilac","--orange"][i%6];
+ var ini=q.t.split(/[\s–-]+/)[0].slice(0,2).toUpperCase();
+ return '<span class="plogo'+(big?' big':'')+'" style="background:var('+c+')"><img src="'+f+'.png" data-b="'+f+'" data-e="0" onerror="logoErr(this)" alt="Logo de '+q.t.replace(/"/g,"")+'"><b aria-hidden="true">'+ini+'</b></span>';
+}
 function shotErr(img){
  var e=+img.getAttribute("data-e")||0,X=["png","jpg","webp"];
  if(e<X.length-1){img.setAttribute("data-e",e+1);img.src=img.getAttribute("data-b")+"."+X[e+1];return}
@@ -329,13 +487,14 @@ var C=[
 //   j : {C1:"pourquoi ce projet prouve C1", …}   repo : "https://github.com/romcaro/…"
 //   Les captures d’écran conseillées sont listées plus bas dans SHOTS : dépose les fichiers dans le dossier images/ (voir les noms indiqués).
 var P=[
- {id:"p-examap",t:"Examap – gestion des placements d’examen",k:"SAÉ en équipe de 4",d:"Automne 2026 · 2ᵉ année · en cours",tags:["React","Vite","Spring Boot","Hibernate","MariaDB","JavaScript","HTML/CSS"],c:["C1","C5","C6"],
-  ctx:"SAÉ menée en équipe de quatre et toujours en cours de développement : l’application vise à automatiser le placement des étudiants dans les salles d’examen.",
+ {id:"p-examap",t:"Examap – gestion des placements d’examen",k:"SAÉ en équipe de 4",d:"Automne 2026 · 2ᵉ année · en cours",tags:["React","Vite","Java","Spring Boot","Hibernate","MariaDB","JavaScript","HTML/CSS","VS Code"],c:["C1","C5","C6"],
+  ctx:"SAÉ menée en équipe de quatre, presque terminée : l’application vise à automatiser le placement des étudiants dans les salles d’examen.",
   contrib:"Au sein de l’équipe de quatre, je prends principalement en charge la partie frontend : je développe l’interface en React avec Vite, c’est-à-dire la partie que verront et utiliseront les utilisateurs.",
+  demarche:"Le code est partagé via GitHub et développé sous Visual Studio Code. Le back-end est écrit en Java (Spring Boot, Hibernate, MariaDB) et le front-end en React. Pour organiser le travail de l’équipe, nous avons constitué un backlog.",
   diff:"Le point le plus délicat a été la liaison entre le front et le back, deux parties développées séparément qui doivent communiquer. Nous nous sommes appuyés sur la documentation pour comprendre cette communication et nous avons réglé les problèmes rencontrés.",
-  learn:["Ce projet m’a surtout permis de progresser sur React et sur la construction d’une interface web moderne.","Le projet n’est pas encore terminé : j’ai donc encore l’occasion de consolider ces acquis."],
-  j:{C1:"Je conçois et développe l’interface de l’application en React/Vite, puis je la relie au back-end Spring Boot.",C6:"Dans une équipe de quatre, les rôles sont répartis : je me concentre sur le frontend et je dois m’accorder avec les développeurs du back-end pour que l’ensemble fonctionne."},
-  repo:"https://github.com/romcaro/ExaMap",
+  learn:["Ce projet m’a surtout permis de progresser sur React et sur la construction d’une interface web moderne.","Le projet est presque terminé : j’ai encore l’occasion de consolider ces acquis."],
+  j:{C1:"Je conçois et développe l’interface de l’application en React/Vite, puis je la relie au back-end Java (Spring Boot).",C5:"Pour organiser le travail de l’équipe de quatre, nous avons constitué un backlog listant les tâches à réaliser.",C6:"Dans une équipe de quatre, les rôles sont répartis : je me concentre sur le frontend et je dois m’accorder avec les développeurs du back-end pour que l’ensemble fonctionne."},
+  priv:true,
   s:"Application web qui automatise l’attribution des places dans les salles d’examen, avec filtrage dynamique par groupes de TD/TP.",
   b:["Interface réactive et intuitive sous React et Vite.","Filtrage par groupes d’étudiants et gestion dynamique des plans de salle.","Architecture front-end modulaire pensée pour un usage administratif rapide.","Interface reliée au back-end : Spring Boot, Hibernate et base de données MariaDB."],
   todo:"une capture d’écran."},
@@ -352,6 +511,7 @@ var P=[
   todo:"une capture d’écran."},
  {id:"p-latice",t:"Latice – jeu de plateau numérique",k:"SAÉ en équipe de 3",d:"Mai–juin 2026 · 1ʳᵉ année",tags:["Java","JavaFX","JUnit","Git/GitHub","Eclipse"],c:["C1","C5","C6"],ctx:"SAÉ réalisée en équipe de trois développeurs.",
   contrib:"J’ai fourni une part importante du code et pris en charge la partie visuelle : l’interface graphique JavaFX, avec laquelle le joueur interagit.",
+  demarche:"Nous avons utilisé Eclipse pour développer et GitHub pour partager le code. Nous nous sommes réparti le code et les tests, et j’ai produit une grande partie du code.",
   diff:["Collaborer à trois sur un même dépôt Git a généré de nombreux problèmes autour des commits. Nous les avons résolus en équipe.","Gérer son temps et répartir la quantité de travail sur la durée du projet a été l’autre difficulté majeure."],
   learn:["Ce projet m’a appris à mieux gérer mon temps et la quantité de travail à fournir.","Avec le recul, mon principal axe de progrès est la gestion de projet : c’est sur ce point que je ferais différemment aujourd’hui."],
   j:{C1:"J’ai écrit une grande partie du code et conçu l’interface graphique JavaFX.",C5:"Projet mené en équipe sur la durée : il m’a confronté à la gestion du temps et de la charge de travail, ce qui reste mon principal axe de progrès.",C6:"Travail à trois via Git et GitHub : les problèmes de commits rencontrés ont été résolus collectivement, ce qui illustre la collaboration au sein d’une équipe."},
@@ -412,14 +572,14 @@ var SHOTS={
   ["latice-2","Une tuile en cours de glisser-déposer sur le plateau","C1"],
   ["latice-3","Résultat de l’exécution des tests JUnit (barre verte)","C1"],
   ["latice-4","Historique des commits GitHub ou graphique des contributeurs (Insights > Contributors)","C6"],
-  ["latice-5","Répartition des tâches ou planning de l’équipe, s’il en existe un (document, Trello, issues)","C5"]
+  ["latice-5","Répartition du code et des tests entre les membres de l’équipe (document, message, issues…), s’il en existe une trace","C5"]
  ],
  examap:[
   ["examap-1","Page principale : le plan de salle avec les places attribuées","C1"],
   ["examap-2","Le filtrage par groupes de TD/TP en action","C1"],
   ["examap-3","Un composant React clé dans l’éditeur de code, ou l’arborescence du dossier front","C1"],
   ["examap-4","Historique des commits ou contributeurs du dépôt GitHub montrant ta part frontend","C6"],
-  ["examap-5","Schéma de l’architecture front / back / base MariaDB, ou répartition des tâches de l’équipe","C5"]
+  ["examap-5","Le backlog de l’équipe : la liste des tâches à réaliser (GitHub Projects, Trello ou document)","C5"]
  ],
  recettes:[
   ["recettes-1","Page d’accueil avec la liste des recettes","C1"],
@@ -493,7 +653,7 @@ var REFL={
  ],
  C5:[
   "J’ai participé à des projets menés en équipe sur la durée : Latice (équipe de trois), Examap (équipe de quatre, en cours) et Sutom (binôme), en m’organisant avec mes coéquipiers.",
-  "Sur Sutom, nous nous sommes organisés selon une démarche de gestion de projet, en répartissant le travail entre nous deux. Sur Latice et Examap, le travail a été réparti entre les membres de l’équipe.",
+  "Sur Sutom, nous nous sommes organisés selon une démarche de gestion de projet, en répartissant le travail entre nous deux. Sur Latice, le code et les tests ont été répartis entre les membres de l’équipe ; sur Examap, nous avons constitué un backlog pour organiser les tâches.",
   "La gestion du temps et de la quantité de travail a été ma principale difficulté, notamment sur Latice.",
   "J’ai appris à mieux gérer mon temps et la quantité de travail à fournir.",
   "Niveau 2 (maîtrise partielle) : je sais organiser mon travail avec des repères et l’aide de l’équipe, mais ce n’est pas encore une compétence que je maîtrise pleinement.",
@@ -525,7 +685,7 @@ C.forEach(function(x){
   '<p>'+x.why+'</p><h4>Preuves</h4><ul>'+proofs+'</ul><h4>Analyse réflexive</h4>'+Q.map(function(q,i){return '<p class="qa"><b>'+q+'</b><br>'+REFL[x.id][i]+'</p>'}).join(""),"comp");
 });
 P.forEach(function(q){
- p+='<div class="pr" data-c="'+q.c.join(" ")+'" data-tags="|'+q.tags.join("|")+'|"><div class="in">'+acc(q.id,'<h3>'+q.t+'</h3><span class="badges">'+q.c.map(function(k){return '<span>'+k+'</span>'}).join("")+'</span><span class="meta">'+q.k+' · '+q.d+'</span>',
+ p+='<div class="pr" data-c="'+q.c.join(" ")+'" data-tags="|'+q.tags.join("|")+'|"><div class="in">'+acc(q.id,logoHtml(q)+'<h3>'+q.t+'</h3><span class="badges">'+q.c.map(function(k){return '<span>'+k+'</span>'}).join("")+'</span><span class="meta">'+q.k+' · '+q.d+'</span>',
   '<div class="tags">'+q.tags.map(function(t){return '<span>'+t+'</span>'}).join("")+'</div><p>'+q.s+'</p><ul>'+q.b.map(function(b){return '<li>'+b+'</li>'}).join("")+'</ul>'+(q.repo?'<p><a href="'+q.repo+'">Dépôt GitHub →</a></p>':'')+(q.todo?'<p class="todo">À compléter : '+q.todo+'</p>':'')+(q.shots&&q.shots.length?'<img class="pthumb" src="images/'+q.shots[0][0]+'.png" data-b="images/'+q.shots[0][0]+'" data-e="0" onerror="shotErr(this)" alt="" data-detail="'+q.id+'">':'')+'<p><button type="button" class="chip" data-detail="'+q.id+'">Voir le projet en détail →</button></p>')+'</div></div>';
 });
 document.getElementById("gauges").innerHTML=g;
@@ -731,6 +891,7 @@ addEventListener("scroll",function(){top_.classList.toggle("show",scrollY>700)},
    if((k==" "||k=="enter")&&e.target.tagName!="BUTTON"){e.preventDefault();if(over)reset()}
    return;
   }
+  if(document.querySelector(".bj.open, .rl.open"))return;
   ki=(k==KON[ki])?ki+1:(k==KON[0]?1:0);
   if(ki==KON.length){ki=0;open()}
  });
@@ -766,7 +927,7 @@ addEventListener("scroll",function(){top_.classList.toggle("show",scrollY>700)},
    var f="images/"+m[0],pv=m[2]?'Prouve '+m[2]:'';
    return '<figure><button type="button" class="shot" data-lb aria-label="Agrandir : '+m[1]+'"><img src="'+f+'.png" data-b="'+f+'" data-e="0" onerror="shotErr(this)" alt="'+m[1]+'" loading="lazy"></button><div class="ph"><b>Capture à ajouter</b><span>'+m[1]+'</span><em>'+pv+'</em><code>'+f+'.png</code></div><figcaption>'+m[1]+(pv?' · '+pv:'')+'</figcaption></figure>'}).join("")+'</div><p class="meta gal-hint">Dépose les fichiers dans le dossier images/ avec le nom indiqué (.png, .jpg ou .webp) : ils apparaissent automatiquement.</p>':'<p class="todo">À compléter : captures d’écran de ce projet.</p>';
   var comps=q.c.map(function(id){var x=C.filter(function(z){return z.id==id})[0];return '<li><a href="#'+id+'" data-open="'+id+'">'+id+' – '+x.full+'</a> : '+((q.j&&q.j[id])||'<span class="todo">à compléter : pourquoi ce projet prouve cette compétence</span>')+'</li>'}).join("");
-  return '<div class="pd-bar"><button type="button" data-pd="close">← Retour aux projets</button><span class="sp"></span>'+nav+'</div><div class="pd-in"><p class="meta">'+q.k+' · '+q.d+'</p><h1>'+q.t+'</h1><div class="tags">'+q.tags.map(function(t){return '<span>'+t+'</span>'}).join("")+'</div><p class="lead">'+q.s+'</p>'
+  return '<div class="pd-bar"><button type="button" data-pd="close">← Retour aux projets</button><span class="sp"></span>'+nav+'</div><div class="pd-in">'+logoHtml(q,true)+'<p class="meta">'+q.k+' · '+q.d+'</p><h1>'+q.t+'</h1><div class="tags">'+q.tags.map(function(t){return '<span>'+t+'</span>'}).join("")+'</div><p class="lead">'+q.s+'</p>'
    +'<h2>Points clés</h2><ul>'+q.b.map(function(b){return '<li>'+b+'</li>'}).join("")+'</ul>'
    +sec("Contexte",q.ctx,"le cadre du projet (sujet, durée, équipe, contraintes).")
    +sec("Ma contribution personnelle",q.contrib,"ce que j’ai fait moi-même, surtout si le projet était collectif.")
@@ -809,7 +970,7 @@ addEventListener("scroll",function(){top_.classList.toggle("show",scrollY>700)},
   if(e.target==lb)closeLb();
  });
  document.addEventListener("keydown",function(e){
-  if(document.querySelector(".gm.open"))return;
+  if(document.querySelector(".gm.open, .bj.open, .rl.open"))return;
   var k=(e.key||"").toLowerCase();
   if(lb.classList.contains("open")){if(k=="escape")closeLb();else if(k=="arrowleft")stepLb(-1);else if(k=="arrowright")stepLb(1);return}
   if(cur>-1&&k=="escape")closeDetail();
@@ -877,6 +1038,843 @@ addEventListener("scroll",function(){top_.classList.toggle("show",scrollY>700)},
    if(moved){noclick=true;setTimeout(function(){noclick=false},120);settle(b)}
   }
   b.addEventListener("pointerup",up);b.addEventListener("pointercancel",up);
+ });
+})();
+
+// Easter egg 3 : Blackjack (cliquer sur les 4 puces carrées de la barre de progression)
+(function(){
+ var headers=[].slice.call(document.querySelectorAll("section > h2"));
+ var litCount=0,launching=false,isOpen=false;
+
+ var bj=document.createElement("div");bj.className="bj";bj.setAttribute("role","dialog");bj.setAttribute("aria-modal","true");bj.setAttribute("aria-label","Blackjack");
+ bj.innerHTML='<div class="bj-box" tabindex="-1">'
+  +'<div class="bj-head"><h3>Blackjack</h3><span class="bj-bank" id="bj-bank">1000 €</span><button type="button" class="bj-work" data-bj="work">💼 Travailler</button><button type="button" class="bj-close" data-bj="close" aria-label="Fermer">✕</button></div>'
+  +'<div class="bj-table">'
+   +'<div class="bj-zone"><div class="bj-lbl"><span>Croupier</span><span id="bj-dscore"></span></div><div class="bj-cards" id="bj-dcards"></div></div>'
+   +'<div class="bj-zone"><div class="bj-lbl"><span>Toi</span><span id="bj-pscore"></span></div><div class="bj-cards" id="bj-pcards"></div></div>'
+  +'</div>'
+  +'<div class="bj-msg" id="bj-msg">Place ta mise pour commencer !</div>'
+  +'<div class="bj-ctrl" id="bj-ctrl"></div>'
+ +'</div>';
+ document.body.appendChild(bj);
+
+ var bank=1000,bet=0,deck=[],pHand=[],dHand=[],state="bet",prev=null;
+ try{
+  var saved=localStorage.getItem("bj-bank-v2");
+  if(saved!==null&&!isNaN(+saved)&&+saved>=0)bank=Math.floor(+saved);
+ }catch(e){}
+
+ function saveBank(){try{localStorage.setItem("bj-bank-v2",bank)}catch(e){}}
+ function updateBank(){bj.querySelector("#bj-bank").textContent=bank+" €"}
+ function setMsg(t){bj.querySelector("#bj-msg").textContent=t}
+
+ function buildDeck(){
+  var suits=["♠","♥","♦","♣"],vals=["A","2","3","4","5","6","7","8","9","10","J","Q","K"],d=[];
+  suits.forEach(function(s){vals.forEach(function(v){d.push({v:v,s:s,red:s==="♥"||s==="♦"})})});
+  for(var i=d.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),tmp=d[i];d[i]=d[j];d[j]=tmp}
+  return d;
+ }
+
+ function score(hand){
+  var total=0,aces=0;
+  hand.forEach(function(c){
+   if(c.v==="A"){aces++;total+=11}
+   else if(c.v==="J"||c.v==="Q"||c.v==="K")total+=10;
+   else total+=+c.v;
+  });
+  while(total>21&&aces>0){total-=10;aces--}
+  return total;
+ }
+
+ function renderCards(hideDealer){
+  var dEl=bj.querySelector("#bj-dcards"),pEl=bj.querySelector("#bj-pcards");
+  dEl.innerHTML=dHand.map(function(c,i){
+   if(hideDealer&&i===1)return '<div class="card back" aria-label="Carte cachée"><span>?</span><span>?</span></div>';
+   return '<div class="card'+(c.red?' red':'')+'"><span>'+c.v+'</span><span>'+c.s+'</span></div>';
+  }).join("");
+  pEl.innerHTML=pHand.map(function(c){
+   return '<div class="card'+(c.red?' red':'')+'"><span>'+c.v+'</span><span>'+c.s+'</span></div>';
+  }).join("");
+  bj.querySelector("#bj-pscore").textContent=pHand.length?score(pHand)+" pts":"";
+  bj.querySelector("#bj-dscore").textContent=dHand.length?(hideDealer?score([dHand[0]])+" + ?":score(dHand)+" pts"):"";
+ }
+
+ function renderControls(){
+  var ctrl=bj.querySelector("#bj-ctrl");
+  if(state==="bet"){
+   if(bank<=0&&bet===0){
+    ctrl.innerHTML='<button type="button" class="bj-btn go" data-bj="refill">Renflouer (+500 €)</button>';
+    return;
+   }
+   var chips=[10,25,50,100].map(function(v){
+    return '<button type="button" class="bj-btn" data-chip="'+v+'"'+(bank<v?' disabled':'')+'>+'+v+' €</button>';
+   }).join("");
+   ctrl.innerHTML='<div class="bj-bet-info">Mise actuelle : <b>'+bet+' €</b></div>'
+    +chips
+    +'<button type="button" class="bj-btn" data-chip="all"'+(bank<=0?' disabled':'')+'>Tapis</button>'
+    +'<button type="button" class="bj-btn" data-bj="clear"'+(bet===0?' disabled':'')+'>Effacer</button>'
+    +'<button type="button" class="bj-btn go" data-bj="deal"'+(bet===0?' disabled':'')+'>Distribuer</button>';
+  }else if(state==="play"){
+   ctrl.innerHTML='<button type="button" class="bj-btn act" data-bj="hit">Tirer (Hit)</button>'
+    +'<button type="button" class="bj-btn" data-bj="stand">Rester (Stand)</button>';
+  }else{
+   ctrl.innerHTML='<button type="button" class="bj-btn go" data-bj="again">Nouvelle donne</button>';
+  }
+ }
+
+ function endRound(result,text){
+  state="end";
+  if(result==="bj")bank+=Math.floor(bet*2.5);
+  else if(result==="win")bank+=bet*2;
+  else if(result==="push")bank+=bet;
+  bet=0;saveBank();updateBank();renderCards(false);renderControls();setMsg(text);
+ }
+
+ function deal(){
+  if(state!=="bet"||bet<=0)return;
+  if(deck.length<15)deck=buildDeck();
+  pHand=[deck.pop(),deck.pop()];
+  dHand=[deck.pop(),deck.pop()];
+  state="play";
+  renderCards(true);renderControls();
+  var ps=score(pHand),ds=score(dHand);
+  if(ps===21&&ds===21)endRound("push","Double Blackjack ! Égalité, mise rendue.");
+  else if(ps===21)endRound("bj","Blackjack naturel ! Tu gagnes "+Math.floor(bet*1.5)+" € !");
+   else if(ds===21)endRound("lose","Blackjack du croupier ! Perdu.");
+  else setMsg("À toi de jouer : tirer ou rester ?");
+ }
+
+ function hit(){
+  if(state!=="play")return;
+  pHand.push(deck.pop());
+  renderCards(true);
+  var ps=score(pHand);
+  if(ps>21)endRound("lose","Tu dépasses 21 ("+ps+") ! Perdu.");
+  else if(ps===21)stand();
+ }
+
+ function stand(){
+  if(state!=="play")return;
+  while(score(dHand)<17)dHand.push(deck.pop());
+  var ps=score(pHand),ds=score(dHand);
+  if(ds>21)endRound("win","Le croupier dépasse 21 ("+ds+") ! Tu gagnes !");
+  else if(ps>ds)endRound("win","Tu bats le croupier ("+ps+" contre "+ds+") !");
+  else if(ps<ds)endRound("lose","Le croupier gagne ("+ds+" contre "+ps+").");
+  else endRound("push","Égalité ("+ps+" partout) ! Mise rendue.");
+ }
+
+ function openBj(){
+  if(isOpen)return;
+  isOpen=true;
+  prev=document.activeElement;
+  try{var saved=localStorage.getItem("bj-bank-v2");if(saved!==null&&!isNaN(+saved)&&+saved>=0)bank=Math.floor(+saved)}catch(e){}
+  bj.classList.add("open");
+  document.body.style.overflow="hidden";
+  state="bet";bet=0;pHand=[];dHand=[];
+  updateBank();renderCards(false);renderControls();
+  setMsg("Place ta mise pour affronter le croupier !");
+  bj.querySelector(".bj-box").focus();
+ }
+
+ function closeBj(){
+  if(!isOpen)return;
+  isOpen=false;
+  if(bet>0){bank+=bet;bet=0;saveBank()}
+  bj.classList.remove("open");
+  document.body.style.overflow="";
+  if(prev&&prev.focus)prev.focus();
+ }
+
+ bj.addEventListener("click",function(e){
+  if(e.target===bj){closeBj();return}
+  var chip=e.target.closest("[data-chip]");
+  if(chip&&state==="bet"){
+   var v=chip.getAttribute("data-chip");
+   var add=v==="all"?bank:Math.min(bank,+v);
+   if(add>0){bank-=add;bet+=add;updateBank();renderControls()}
+   return;
+  }
+  var act=e.target.closest("[data-bj]");
+  if(!act)return;
+  var k=act.getAttribute("data-bj");
+  if(k==="close")closeBj();
+  else if(k==="clear"&&state==="bet"){bank+=bet;bet=0;updateBank();renderControls()}
+  else if(k==="deal")deal();
+  else if(k==="hit")hit();
+  else if(k==="stand")stand();
+  else if(k==="work"){if(state==="bet"&&bet===0){saveBank();if(window.openWork)window.openWork()}else setMsg("Retire ta mise avant d’aller travailler.")}
+  else if(k==="again"&&state==="end"){state="bet";pHand=[];dHand=[];renderCards(false);renderControls();setMsg("Place ta mise pour la prochaine donne !")}
+  else if(k==="refill"&&state==="bet"&&bank<=0){bank=500;saveBank();updateBank();renderControls();setMsg("Caisse renflouée de 500 € !")}
+ });
+
+ document.addEventListener("bank-sync",function(){
+  try{var sv=localStorage.getItem("bj-bank-v2");if(sv!==null&&!isNaN(+sv)&&+sv>=0)bank=Math.floor(+sv)}catch(e){}
+  updateBank();if(state==="bet")renderControls();
+ });
+
+ document.addEventListener("keydown",function(e){
+  if(!isOpen)return;
+  if(document.querySelector(".wk.open"))return;
+  if(e.key==="Escape"){e.preventDefault();closeBj()}
+ });
+
+ headers.forEach(function(h2){
+  var btn=document.createElement("button");
+  btn.type="button";
+  btn.className="node-btn";
+  btn.setAttribute("aria-hidden","true");btn.tabIndex=-1;
+  btn.addEventListener("click",function(e){
+   e.stopPropagation();
+   if(launching||isOpen||h2.classList.contains("node-lit"))return;
+   h2.classList.add("node-lit");
+   litCount++;
+   if(litCount===headers.length){
+    launching=true;
+    setTimeout(function(){
+     headers.forEach(function(x){x.classList.remove("node-lit")});
+     litCount=0;
+     launching=false;
+     openBj();
+    },320);
+   }
+  });
+  h2.appendChild(btn);
+ });
+})();
+
+// Easter egg 4 : Roulette européenne (maintenir R + scroll rapide vers le bas)
+(function(){
+ var isOpen=false,spinning=false,prev=null;
+ var rHeld=false,scrollAcc=0,scrollResetTimer=null;
+
+ var rl=document.createElement("div");rl.className="rl";rl.setAttribute("role","dialog");rl.setAttribute("aria-modal","true");rl.setAttribute("aria-label","Roulette");
+ rl.innerHTML='<div class="rl-box" tabindex="-1">'
+  +'<div class="rl-head"><h3>Roulette</h3><span class="rl-bank" id="rl-bank">1000 €</span><button type="button" class="rl-work" data-rl="work">💼 Travailler</button><button type="button" class="rl-close" data-rl="close" aria-label="Fermer">✕</button></div>'
+  +'<div class="rl-stage">'
+   +'<div class="rl-wheel-wrap"><div class="rl-ptr" aria-hidden="true"></div><canvas id="rl-cv" aria-label="Cylindre de roulette"></canvas></div>'
+   +'<div class="rl-res" id="rl-res">Faites vos jeux !</div>'
+  +'</div>'
+  +'<div class="rl-msg" id="rl-msg">Choisis un pari et ta mise, puis lance la bille !</div>'
+  +'<div class="rl-bets" id="rl-bets">'
+   +'<button type="button" class="rl-bet sel" data-b="red">Rouge<small>×2</small></button>'
+   +'<button type="button" class="rl-bet" data-b="black">Noir<small>×2</small></button>'
+   +'<button type="button" class="rl-bet" data-b="zero">0 Vert<small>×36</small></button>'
+   +'<button type="button" class="rl-bet" data-b="even">Pair<small>×2</small></button>'
+   +'<button type="button" class="rl-bet" data-b="odd">Impair<small>×2</small></button>'
+   +'<button type="button" class="rl-bet" data-b="num">Numéro plein<small>×36</small></button>'
+  +'</div>'
+  +'<div class="rl-num-row" id="rl-num-row" style="display:none"><label for="rl-num">Numéro (0–36) :</label><input type="number" id="rl-num" min="0" max="36" value="7"></div>'
+  +'<div class="rl-ctrl" id="rl-ctrl"></div>'
+ +'</div>';
+ document.body.appendChild(rl);
+
+ var WHEEL=[0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26];
+ var REDS={1:1,3:1,5:1,7:1,9:1,12:1,14:1,16:1,18:1,19:1,21:1,23:1,25:1,27:1,30:1,32:1,34:1,36:1};
+
+ var cv=rl.querySelector("#rl-cv"),cx=cv.getContext("2d"),dpr=devicePixelRatio||1,SZ=236;
+ cv.width=cv.height=SZ*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+ var angle=0,rafId=null;
+
+ function numColor(n){return n===0?"#2ecc71":(REDS[n]?"#e63946":"#1a1a1a")}
+
+ function drawWheel(rot){
+  var R=SZ/2,arc=2*Math.PI/WHEEL.length;
+  cx.clearRect(0,0,SZ,SZ);
+  cx.save();cx.translate(R,R);cx.rotate(rot);
+  for(var i=0;i<WHEEL.length;i++){
+   var a0=-Math.PI/2-arc/2+i*arc,a1=a0+arc,n=WHEEL[i];
+   cx.beginPath();cx.moveTo(0,0);cx.arc(0,0,R-2,a0,a1);cx.closePath();
+   cx.fillStyle=numColor(n);cx.fill();
+   cx.strokeStyle="#111";cx.lineWidth=1.5;cx.stroke();
+   cx.save();cx.rotate(a0+arc/2);cx.translate(R-20,0);cx.rotate(Math.PI/2);
+   cx.fillStyle="#fff";cx.font="800 10px Archivo,sans-serif";cx.textAlign="center";cx.textBaseline="middle";
+   cx.fillText(String(n),0,0);cx.restore();
+  }
+  cx.beginPath();cx.arc(0,0,R-36,0,2*Math.PI);cx.fillStyle="#111";cx.fill();
+  cx.beginPath();cx.arc(0,0,26,0,2*Math.PI);cx.fillStyle="#ffe766";cx.fill();cx.strokeStyle="#111";cx.lineWidth=3;cx.stroke();
+  cx.restore();
+ }
+ drawWheel(0);
+
+ var bank=1000,bet=0,betType="red";
+ function syncBank(){
+  try{
+   var saved=localStorage.getItem("bj-bank-v2");
+   if(saved!==null&&!isNaN(+saved)&&+saved>=0)bank=Math.floor(+saved);
+  }catch(e){}
+  rl.querySelector("#rl-bank").textContent=bank+" €";
+ }
+ function saveBank(){
+  try{localStorage.setItem("bj-bank-v2",bank)}catch(e){}
+  var bjBank=document.getElementById("bj-bank");
+  if(bjBank)bjBank.textContent=bank+" €";
+ }
+ function updateBank(){rl.querySelector("#rl-bank").textContent=bank+" €"}
+ function setMsg(t){rl.querySelector("#rl-msg").textContent=t}
+
+ function renderCtrl(){
+  var ctrl=rl.querySelector("#rl-ctrl");
+  if(bank<=0&&bet===0){
+   ctrl.innerHTML='<button type="button" class="bj-btn go" data-rl="refill"'+(spinning?' disabled':'')+'>Renflouer (+500 €)</button>';
+   return;
+  }
+  var chips=[10,25,50,100].map(function(v){
+   return '<button type="button" class="bj-btn" data-rchip="'+v+'"'+(spinning||bank<v?' disabled':'')+'>+'+v+' €</button>';
+  }).join("");
+  ctrl.innerHTML='<div class="bj-bet-info">Mise : <b>'+bet+' €</b></div>'
+   +chips
+   +'<button type="button" class="bj-btn" data-rchip="all"'+(spinning||bank<=0?' disabled':'')+'>Tapis</button>'
+   +'<button type="button" class="bj-btn" data-rl="clear"'+(spinning||bet===0?' disabled':'')+'>Effacer</button>'
+   +'<button type="button" class="bj-btn go" data-rl="spin"'+(spinning||bet===0?' disabled':'')+'>Lancer</button>';
+ }
+
+ function updateBetButtons(){
+  rl.querySelectorAll(".rl-bet").forEach(function(b){
+   b.classList.toggle("sel",b.getAttribute("data-b")===betType);
+   b.disabled=spinning;
+  });
+  rl.querySelector("#rl-num-row").style.display=betType==="num"?"flex":"none";
+  rl.querySelector("#rl-num").disabled=spinning;
+ }
+
+ function spin(){
+  if(spinning||bet<=0)return;
+  var chosenNum=0;
+  if(betType==="num"){
+   var inp=rl.querySelector("#rl-num");
+   chosenNum=parseInt(inp.value,10);
+   if(isNaN(chosenNum)||chosenNum<0||chosenNum>36){setMsg("Choisis un numéro valide entre 0 et 36.");return}
+   inp.value=chosenNum;
+  }
+  spinning=true;
+  updateBetButtons();renderCtrl();
+  rl.querySelector("#rl-res").textContent="Les jeux sont faits…";
+  setMsg("La roue tourne…");
+
+  var winIdx=pickIdx();
+  var winNum=WHEEL[winIdx];
+  var arc=2*Math.PI/WHEEL.length;
+  var targetMod=((-winIdx*arc)%(2*Math.PI)+2*Math.PI)%(2*Math.PI);
+  var jitter=(Math.random()-0.5)*arc*0.6;
+  var curMod=((angle%(2*Math.PI))+2*Math.PI)%(2*Math.PI);
+  var delta=((targetMod-curMod+jitter)%(2*Math.PI)+2*Math.PI)%(2*Math.PI);
+  var extraSpins=(5+Math.floor(Math.random()*3))*2*Math.PI;
+  var startAngle=angle,endAngle=startAngle+extraSpins+delta;
+  var dur=3200,t0=performance.now();
+
+  function frame(now){
+   var p=Math.min(1,(now-t0)/dur);
+   var ease=1-Math.pow(1-p,4);
+   angle=startAngle+(endAngle-startAngle)*ease;
+   drawWheel(angle);
+   if(p<1){rafId=requestAnimationFrame(frame);return}
+   angle=endAngle%(2*Math.PI);
+   drawWheel(angle);
+   resolveSpin(winNum,chosenNum);
+  }
+  rafId=requestAnimationFrame(frame);
+ }
+
+ function resolveSpin(n,chosenNum){
+  var colName=n===0?"Vert":(REDS[n]?"Rouge":"Noir");
+  var resEl=rl.querySelector("#rl-res");
+  resEl.innerHTML='<span class="rl-dot" style="background:'+numColor(n)+'"></span> '+n+' · '+colName;
+
+  var mult=0;
+  if(betType==="red"&&REDS[n])mult=2;
+  else if(betType==="black"&&n>0&&!REDS[n])mult=2;
+  else if(betType==="zero"&&n===0)mult=36;
+  else if(betType==="even"&&n>0&&n%2===0)mult=2;
+  else if(betType==="odd"&&n%2===1)mult=2;
+  else if(betType==="num"&&n===chosenNum)mult=36;
+
+  var staked=bet;
+  bet=0;
+  if(mult>0){
+   var gain=staked*mult;
+   bank+=gain;
+   setMsg("Gagné ! "+n+" ("+colName+") sort : +"+gain+" € !");
+  }else{
+   setMsg("Perdu… Le "+n+" ("+colName+") est sorti.");
+  }
+  spinning=false;
+  saveBank();updateBank();updateBetButtons();renderCtrl();
+ }
+
+ function openRl(){
+  if(isOpen)return;
+  if(document.querySelector(".gm.open, .bj.open, .pd.open, .lb.open"))return;
+  isOpen=true;
+  prev=document.activeElement;
+  syncBank();bet=0;spinning=false;
+  rl.classList.add("open");
+  document.body.style.overflow="hidden";
+  rl.querySelector("#rl-res").textContent="Faites vos jeux !";
+  setMsg("Choisis un pari et ta mise, puis lance la bille !");
+  updateBetButtons();renderCtrl();
+  rl.querySelector(".rl-box").focus();
+ }
+
+ function closeRl(){
+  if(!isOpen)return;
+  if(adOpen)closeAd(true);
+  if(rafId){cancelAnimationFrame(rafId);rafId=null}
+  if(bet>0){bank+=bet;bet=0;saveBank()}
+  spinning=false;
+  isOpen=false;
+  rl.classList.remove("open");
+  document.body.style.overflow="";
+  if(prev&&prev.focus)prev.focus();
+ }
+
+ // ===== Panneau administrateur : 4 clics sur le rond jaune du centre de la roue =====
+ var W=[],adOpen=false,hubClicks=0,hubTimer=null,adPrev=null;
+ (function(){
+  var ok=null;
+  try{var sv=JSON.parse(localStorage.getItem("rl-weights"));if(Array.isArray(sv)&&sv.length===37&&sv.every(function(v){return typeof v==="number"&&isFinite(v)&&v>=0}))ok=sv}catch(e){}
+  for(var j=0;j<37;j++)W[j]=ok?ok[j]:1;
+ })();
+ var GROUPS=[{id:"red",label:"Rouge",color:"#e63946"},{id:"black",label:"Noir",color:"#1a1a1a"},{id:"green",label:"Vert (0)",color:"#2ecc71"}];
+ var CNT={red:18,black:18,green:1};
+ function saveW(){try{localStorage.setItem("rl-weights",JSON.stringify(W))}catch(e){}}
+ function grp(n){return n===0?"green":(REDS[n]?"red":"black")}
+ function sums(){var t={red:0,black:0,green:0,total:0};for(var n=0;n<37;n++){t[grp(n)]+=W[n];t.total+=W[n]}return t}
+ function shares(){var t=sums();return t.total>0?{red:t.red/t.total,black:t.black/t.total,green:t.green/t.total}:{red:0,black:0,green:0}}
+ function applyShares(sh,keep){
+  var t=sums();
+  for(var n=0;n<37;n++){
+   var g=grp(n),w=(keep&&t[g]>0)?W[n]/t[g]:1/CNT[g];
+   W[n]=Math.round(sh[g]*37*w*1000)/1000;
+  }
+ }
+ function setGroupShare(id,v){
+  var cur=shares(),others=GROUPS.map(function(g){return g.id}).filter(function(x){return x!==id}),sh={};
+  var curOther=cur[others[0]]+cur[others[1]];
+  sh[id]=v;
+  others.forEach(function(x){sh[x]=curOther>0?(1-v)*cur[x]/curOther:(1-v)*CNT[x]/(CNT[others[0]]+CNT[others[1]])});
+  applyShares(sh,true);
+ }
+ function isDefault(){for(var n=0;n<37;n++)if(Math.abs(W[n]-1)>0.001)return false;return true}
+ function pickIdx(){
+  var t=0,i;
+  for(i=0;i<WHEEL.length;i++)t+=W[WHEEL[i]];
+  if(!(t>0))return Math.floor(Math.random()*WHEEL.length);
+  var r=Math.random()*t;
+  for(i=0;i<WHEEL.length;i++){r-=W[WHEEL[i]];if(r<0&&W[WHEEL[i]]>0)return i}
+  for(i=WHEEL.length-1;i>=0;i--)if(W[WHEEL[i]]>0)return i;
+  return 0;
+ }
+ function pct(x){return (Math.round(x*1000)/10).toString().replace(".",",")+" %"}
+
+ var adm=document.createElement("div");adm.className="ad";adm.setAttribute("role","dialog");adm.setAttribute("aria-modal","true");adm.setAttribute("aria-label","Panneau administrateur");
+ adm.innerHTML='<div class="ad-box" tabindex="-1">'
+  +'<div class="ad-head"><h3>Panneau administrateur</h3><button type="button" class="rl-close" data-ad="close" aria-label="Fermer">✕</button></div>'
+  +'<p class="ad-note">Règle les chances de chaque issue de la roue. Les gains (×2, ×36) ne changent pas.</p>'
+  +'<h4>Par couleur</h4><div id="ad-groups"></div>'
+  +'<h4>Préréglages</h4><div class="ad-presets">'
+   +'<button type="button" data-preset="fair">Équitable</button><button type="button" data-preset="red">Rouge favori</button><button type="button" data-preset="black">Noir favori</button><button type="button" data-preset="allred">Toujours rouge</button><button type="button" data-preset="zero">Toujours 0</button>'
+  +'</div>'
+  +'<h4>Par numéro (poids)</h4><div class="ad-grid" id="ad-grid"></div>'
+  +'<p class="ad-warn" id="ad-warn">Aucune chance définie : la roue tire au hasard de façon équitable.</p>'
+  +'<div class="ad-sim"><button type="button" data-ad="sim">Simuler 1000 tirages</button><span id="ad-simres"></span></div>'
+  +'<div class="ad-foot"><button type="button" data-ad="reset">Réinitialiser</button><button type="button" data-ad="close">Appliquer et fermer</button></div>'
+  +'</div>';
+ document.body.appendChild(adm);
+
+ function buildAd(){
+  var g="";
+  GROUPS.forEach(function(G){g+='<label class="ad-row"><span class="ad-lab"><i style="background:'+G.color+'"></i>'+G.label+'</span><input type="range" min="0" max="100" step="1" data-g="'+G.id+'" aria-label="Chance de '+G.label+'"><output data-go="'+G.id+'"></output></label>'});
+  adm.querySelector("#ad-groups").innerHTML=g;
+  var cells="";
+  for(var n=0;n<37;n++)cells+='<label class="ad-cell"><span class="ad-n" style="background:'+numColor(n)+'">'+n+'</span><input type="number" min="0" step="0.1" data-n="'+n+'" aria-label="Poids du '+n+'"><small data-np="'+n+'"></small></label>';
+  adm.querySelector("#ad-grid").innerHTML=cells;
+  refreshAd(null);
+ }
+ function refreshAd(skip){
+  var sh=shares(),t=sums().total;
+  GROUPS.forEach(function(G){
+   var r=adm.querySelector('[data-g="'+G.id+'"]');if(r!==skip)r.value=Math.round(sh[G.id]*100);
+   adm.querySelector('[data-go="'+G.id+'"]').textContent=pct(sh[G.id]);
+  });
+  for(var n=0;n<37;n++){
+   var inp=adm.querySelector('[data-n="'+n+'"]');if(inp!==skip)inp.value=Math.round(W[n]*100)/100;
+   adm.querySelector('[data-np="'+n+'"]').textContent=t>0?pct(W[n]/t):"–";
+  }
+  adm.querySelector("#ad-warn").style.display=t>0?"none":"block";
+ }
+ function simulate(){
+  var c={red:0,black:0,green:0};
+  for(var i=0;i<1000;i++)c[grp(WHEEL[pickIdx()])]++;
+  adm.querySelector("#ad-simres").textContent="Rouge "+c.red+" · Noir "+c.black+" · Vert "+c.green;
+ }
+ function preset(k){
+  if(k==="fair")applyShares({red:18/37,black:18/37,green:1/37},false);
+  else if(k==="red")applyShares({red:.7,black:.25,green:.05},false);
+  else if(k==="black")applyShares({red:.25,black:.7,green:.05},false);
+  else if(k==="allred")applyShares({red:1,black:0,green:0},false);
+  else if(k==="zero")applyShares({red:0,black:0,green:1},false);
+  saveW();refreshAd(null);
+ }
+ function openAd(){
+  if(adOpen||!isOpen||spinning)return;
+  adOpen=true;adPrev=document.activeElement;
+  buildAd();adm.querySelector("#ad-simres").textContent="";
+  adm.classList.add("open");adm.querySelector(".ad-box").focus();
+ }
+ function closeAd(silent){
+  if(!adOpen)return;
+  adOpen=false;adm.classList.remove("open");
+  if(!silent&&isOpen){setMsg(isDefault()?"Choisis un pari et ta mise, puis lance la bille !":"Probabilités modifiées par l’administrateur.")}
+  if(isOpen){var bx=rl.querySelector(".rl-box");if(bx)bx.focus()}
+ }
+ adm.addEventListener("input",function(e){
+  var t=e.target;
+  if(t.hasAttribute("data-g")){setGroupShare(t.getAttribute("data-g"),(+t.value)/100);saveW();refreshAd(t)}
+  else if(t.hasAttribute("data-n")){var v=parseFloat(t.value);W[+t.getAttribute("data-n")]=(isFinite(v)&&v>0)?v:0;saveW();refreshAd(t)}
+ });
+ adm.addEventListener("click",function(e){
+  if(e.target===adm){closeAd();return}
+  var a=e.target.closest("[data-ad]"),p=e.target.closest("[data-preset]");
+  if(p){preset(p.getAttribute("data-preset"));return}
+  if(!a)return;
+  var k=a.getAttribute("data-ad");
+  if(k==="close")closeAd();
+  else if(k==="sim")simulate();
+  else if(k==="reset"){preset("fair");adm.querySelector("#ad-simres").textContent="Probabilités réinitialisées."}
+ });
+ cv.addEventListener("click",function(e){
+  if(spinning||adOpen)return;
+  var r=cv.getBoundingClientRect(),k=r.width?r.width/SZ:1;
+  var x=(e.clientX-r.left)/k-SZ/2,y=(e.clientY-r.top)/k-SZ/2;
+  if(Math.hypot(x,y)>28){hubClicks=0;return}
+  hubClicks++;clearTimeout(hubTimer);hubTimer=setTimeout(function(){hubClicks=0},1800);
+  if(hubClicks>=4){hubClicks=0;openAd()}
+ });
+
+
+ document.addEventListener("bank-sync",function(){syncBank();renderCtrl()});
+
+ rl.addEventListener("click",function(e){
+  if(e.target===rl){closeRl();return}
+  var bBtn=e.target.closest("[data-b]");
+  if(bBtn&&!spinning){
+   betType=bBtn.getAttribute("data-b");
+   updateBetButtons();return;
+  }
+  var chip=e.target.closest("[data-rchip]");
+  if(chip&&!spinning){
+   var v=chip.getAttribute("data-rchip");
+   var add=v==="all"?bank:Math.min(bank,+v);
+   if(add>0){bank-=add;bet+=add;updateBank();renderCtrl()}
+   return;
+  }
+  var act=e.target.closest("[data-rl]");
+  if(!act)return;
+  var k=act.getAttribute("data-rl");
+  if(k==="close")closeRl();
+  else if(k==="clear"&&!spinning){bank+=bet;bet=0;updateBank();renderCtrl()}
+  else if(k==="work"){if(!spinning&&bet===0){saveBank();if(window.openWork)window.openWork()}else setMsg("Retire ta mise avant d’aller travailler.")}
+  else if(k==="spin")spin();
+  else if(k==="refill"&&!spinning&&bank<=0){bank=500;saveBank();updateBank();renderCtrl();setMsg("Caisse renflouée de 500 € !")}
+ });
+
+ document.addEventListener("keydown",function(e){
+  var k=(e.key||"").toLowerCase();
+  if(isOpen){
+   if(k==="escape"){if(document.querySelector(".wk.open"))return;e.preventDefault();if(adOpen)closeAd();else closeRl()}
+   return;
+  }
+  if(k==="r"&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+   var tag=(e.target&&e.target.tagName)||"";
+   if(tag==="INPUT"||tag==="TEXTAREA")return;
+   if(!rHeld){rHeld=true;scrollAcc=0}
+  }
+ });
+
+ document.addEventListener("keyup",function(e){
+  if((e.key||"").toLowerCase()==="r"){rHeld=false;scrollAcc=0}
+ });
+ window.addEventListener("blur",function(){rHeld=false;scrollAcc=0});
+
+ window.addEventListener("wheel",function(e){
+  if(!rHeld||isOpen)return;
+  if(e.deltaY>0){
+   scrollAcc+=e.deltaY;
+   clearTimeout(scrollResetTimer);
+   scrollResetTimer=setTimeout(function(){scrollAcc=0},280);
+   if(e.deltaY>=70||scrollAcc>=160){
+    rHeld=false;scrollAcc=0;
+    openRl();
+   }
+  }else{
+   scrollAcc=0;
+  }
+ },{passive:true});
+})();
+
+// ===== Agence d'intérim : travailler pour gagner de l'argent (bouton « Travailler » du blackjack et de la roulette) =====
+(function(){
+ var KEY="bj-bank-v2",fatigue=0,session=0,cur=null,isOpen=false,prev=null,pauseT=null;
+ function rd(){var r=null;try{r=localStorage.getItem(KEY)}catch(e){}var v=r===null?1000:+r;return isNaN(v)||v<0?1000:Math.floor(v)}
+ function setBank(v){try{localStorage.setItem(KEY,v)}catch(e){}var b=document.getElementById("wk-bank");if(b)b.textContent=v+" €";document.dispatchEvent(new CustomEvent("bank-sync"))}
+ function r(a){return Math.floor(Math.random()*a)}
+ function pick(a){return a[r(a.length)]}
+ function shuffle(a){for(var i=a.length-1;i>0;i--){var j=r(i+1),t=a[i];a[i]=a[j];a[j]=t}return a}
+ function esc(c){return c==="<"?"&lt;":c===">"?"&gt;":c==="&"?"&amp;":c}
+
+ var wk=document.createElement("div");wk.className="wk";wk.setAttribute("role","dialog");wk.setAttribute("aria-modal","true");wk.setAttribute("aria-label","Agence d’intérim");
+ wk.innerHTML='<div class="wk-box" tabindex="-1"><div class="wk-head"><h3>Agence d’intérim</h3><span class="wk-bank" id="wk-bank"></span><button type="button" class="wk-x" data-w="close" aria-label="Fermer">✕</button></div>'
+  +'<div class="wk-fat"><span>Fatigue</span><div class="wk-bar"><i id="wk-fi"></i></div><b id="wk-fm"></b></div><div id="wk-main"></div></div>';
+ document.body.appendChild(wk);
+ function $(q){return wk.querySelector(q)}
+ var main=$("#wk-main");
+
+ function mult(){return 1-Math.min(fatigue,100)/200}
+ function updFat(){$("#wk-fi").style.width=fatigue+"%";$("#wk-fm").textContent="Salaire ×"+mult().toFixed(2).replace(".",",")}
+ function updSes(){var e=$("#wk-ses");if(e)e.textContent="Ce service : "+(session<0?"−":"+")+Math.abs(session)+" €"}
+ function flash(n,t){var f=$("#wk-flash");if(f){f.textContent=t||((n>0?"+":"−")+Math.abs(n)+" €");f.className="wk-flash "+(n>0?"ok":"ko")}}
+ function money(n,t){setBank(Math.max(0,rd()+n));session+=n;flash(n,t);updSes()}
+ function pay(base){var a=Math.max(1,Math.round(base*mult()));money(a);return a}
+ function fine(n){money(-n)}
+ function tire(f){fatigue=Math.min(100,fatigue+f);updFat();if(fatigue>=100)forcedBreak()}
+
+ function forcedBreak(){
+  if(cur&&cur.stop)cur.stop();cur=null;
+  var left=12;main.innerHTML='<div class="wk-pause"><h4>Pause obligatoire</h4><p>Tu es épuisé. Reprise dans <b id="wk-left">12</b> s.</p></div>';
+  clearInterval(pauseT);
+  pauseT=setInterval(function(){left--;var e=$("#wk-left");if(e)e.textContent=left;if(left<=0){clearInterval(pauseT);fatigue=0;updFat();menu()}},1000);
+ }
+ function menu(){
+  if(cur&&cur.stop)cur.stop();cur=null;
+  var h="";
+  Object.keys(JOBS).forEach(function(k){var j=JOBS[k];h+='<button type="button" class="wk-card" data-job="'+k+'"><b>'+j.icon+' '+j.name+'</b><span>'+j.desc+'</span><small>'+j.pay+'</small></button>'});
+  main.innerHTML='<div class="wk-top"><b>Choisis un poste</b><span id="wk-ses"></span></div><div class="wk-cards">'+h+'</div><p class="wk-tip">Plus tu enchaînes, plus tu te fatigues : ton salaire baisse jusqu’à −50 %, puis une pause obligatoire de 12 s te remet d’aplomb.</p>';
+  updSes();
+ }
+ function launch(k){
+  if(fatigue>=100)return;
+  var j=JOBS[k];cur=j;
+  main.innerHTML='<div class="wk-top"><button type="button" data-w="menu">← Postes</button><b>'+j.icon+' '+j.name+'</b><span id="wk-ses"></span></div><div class="wk-flash" id="wk-flash"></div><div id="wk-job"></div>';
+  updSes();j.start($("#wk-job"));
+ }
+
+ // ---------- 1. Série de captchas ----------
+ var CAP=(function(){
+  var n=0,streak=0,el,J={};
+  var ALPHA="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  function btn(txt,fn){var b=document.createElement("button");b.type="button";b.textContent=txt;b.onclick=fn;return b}
+  function tText(Q,B,l,done){
+   var len=4+Math.min(3,l>>1),code="",i;for(i=0;i<len;i++)code+=ALPHA[r(ALPHA.length)];
+   Q.textContent="Recopie les caractères de l’image.";
+   var cv=document.createElement("canvas");cv.width=220;cv.height=70;cv.className="wk-cv";
+   var c=cv.getContext("2d");c.fillStyle="#fff9d6";c.fillRect(0,0,220,70);
+   for(i=0;i<6+l*2;i++){c.strokeStyle="rgba(17,17,17,.5)";c.lineWidth=1+r(2);c.beginPath();c.moveTo(r(220),r(70));c.lineTo(r(220),r(70));c.stroke()}
+   for(i=0;i<len;i++){c.save();c.translate(18+i*(176/len)+r(6),40+r(10));c.rotate((Math.random()-.5)*(.5+l*.1));c.font="900 "+(28+r(8))+"px Archivo,sans-serif";c.fillStyle=pick(["#111","#e63946","#3a86ff"]);c.fillText(code[i],0,0);c.restore()}
+   var inp=document.createElement("input");inp.type="text";inp.autocomplete="off";inp.setAttribute("aria-label","Caractères de l’image");
+   function go(){done(inp.value.trim().toUpperCase()===code)}
+   inp.onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();go()}};
+   B.appendChild(cv);B.appendChild(inp);B.appendChild(btn("Valider",go));inp.focus();
+  }
+  function tTiles(Q,B,l,done){
+   var T=["🚦","🚲","🚌","🌳","🏠"],t=pick(T),N=l>=3?12:9,want=2+r(3),cells=[],sel={},i;
+   for(i=0;i<N;i++)cells.push(i<want?t:pick(T.filter(function(x){return x!==t})));
+   shuffle(cells);Q.textContent="Sélectionne toutes les cases contenant "+t+", puis vérifie.";
+   var g=document.createElement("div");g.className="wk-tiles";
+   cells.forEach(function(e,i){var b=btn(e,function(){sel[i]=!sel[i];b.setAttribute("aria-pressed",sel[i])});b.setAttribute("aria-pressed","false");g.appendChild(b)});
+   B.appendChild(g);B.appendChild(btn("Vérifier",function(){done(cells.every(function(e,i){return !!sel[i]===(e===t)}))}));
+  }
+  function tCount(Q,B,l,done){
+   var N=8+l*2,reds=0,a=document.createElement("div"),i;a.className="wk-scatter";
+   for(i=0;i<N;i++){var red=Math.random()<.4;if(red)reds++;var sp=document.createElement("span");sp.textContent=red?"🔴":"🔵";sp.style.margin=r(8)+"px "+r(14)+"px";a.appendChild(sp)}
+   Q.textContent="Combien y a-t-il de 🔴 ?";
+   var inp=document.createElement("input");inp.type="number";inp.min=0;inp.setAttribute("aria-label","Nombre de ronds rouges");
+   function go(){done(inp.value!==""&&+inp.value===reds)}
+   inp.onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();go()}};
+   B.appendChild(a);B.appendChild(inp);B.appendChild(btn("Valider",go));inp.focus();
+  }
+  function tRun(Q,B,l,done){
+   Q.textContent="Prouve que tu n’es pas un robot.";
+   var box=document.createElement("div");box.className="wk-run";
+   var b=btn("☐ Je ne suis pas un robot",function(){done(true)});b.className="wk-robot";
+   var fled=0,lim=3+Math.min(3,l);
+   b.addEventListener("pointerenter",function(e){if(e.pointerType==="touch"||fled>=lim)return;fled++;b.style.left=r(Math.max(1,box.clientWidth-b.offsetWidth))+"px";b.style.top=r(Math.max(1,box.clientHeight-b.offsetHeight))+"px"});
+   box.appendChild(b);B.appendChild(box);
+  }
+  function tSlide(Q,B,l,done){
+   var t=15+r(70);Q.textContent="Place la pièce dans le trou (zone marquée).";
+   var w=document.createElement("div");w.className="wk-sl";w.innerHTML='<i style="left:'+t+'%"></i>';
+   var inp=document.createElement("input");inp.type="range";inp.min=0;inp.max=100;inp.value=0;inp.setAttribute("aria-label","Position de la pièce");
+   w.appendChild(inp);B.appendChild(w);B.appendChild(btn("Vérifier",function(){done(Math.abs(+inp.value-t)<=4)}));
+  }
+  function tOrder(Q,B,l,done){
+   var k=5+Math.min(3,l),nums=[],nx=1,i;for(i=1;i<=k;i++)nums.push(i);shuffle(nums);
+   Q.textContent="Clique les nombres dans l’ordre croissant.";
+   var g=document.createElement("div");g.className="wk-tiles";
+   nums.forEach(function(v){var b=btn(v,function(){if(v===nx){b.disabled=true;nx++;if(nx>k)done(true)}else done(false)});g.appendChild(b)});
+   B.appendChild(g);
+  }
+  var TY=[tText,tTiles,tCount,tRun,tSlide,tOrder];
+  function next(){
+   var lvl=Math.min(6,Math.floor(n/5));
+   el.innerHTML='<p class="wk-q" id="wk-cq"></p><div id="wk-cb"></div><p class="wk-tip" id="wk-ct"></p>';
+   el.querySelector("#wk-ct").textContent="Captcha n°"+(n+1)+" · série de "+streak+" · prime de 20 € tous les 10 captchas réussis";
+   pick(TY)(el.querySelector("#wk-cq"),el.querySelector("#wk-cb"),lvl,done);
+  }
+  function done(ok){
+   n++;
+   if(ok){streak++;pay(3);if(streak%10===0)money(20,"Prime d’assiduité : +20 € !")}
+   else{streak=0;fine(2)}
+   tire(1.2);if(cur===J)next();
+  }
+  J.icon="🤖";J.name="Série de captchas";J.desc="Prouve que tu es humain… encore, et encore.";J.pay="≈ 3 € le captcha · −2 € si raté";
+  J.start=function(e){el=e;streak=0;next()};J.stop=function(){};
+  return J;
+ })();
+
+ // ---------- 2. Recopier du code ----------
+ var CODE=(function(){
+  var LINES=[
+   `print('Hello, world!')`,`for i in range(10):`,`def somme(a, b): return a + b`,`int main(void) { return 0; }`,`SELECT * FROM jeux WHERE annee > 2010;`,
+   `const total = prix * quantite;`,`if (x % 2 === 0) { pair = true; }`,`public static void main(String[] args) {`,`while (i < n && tab[i] != cible) i++;`,
+   `git commit -m "Correction du bug"`,`<div class="carte"><h2>Titre</h2></div>`,`ssh utilisateur@192.168.1.10 -p 2222`,`docker run -d -p 8080:80 --name web nginx`,
+   `for (int i = 0; i < taille; i++) somme += t[i];`,`UPDATE clients SET points = points + 10 WHERE id = 42;`,`const nombres = liste.filter(n => n > 0).map(n => n * 2);`,
+   `$stmt = $pdo->prepare('SELECT * FROM recettes WHERE id = ?');`,`ls -la /var/log | grep error | wc -l`,`try { ouvrir(fichier); } catch (IOException e) { log(e); }`,
+   `tableau.sort((a, b) => a.score - b.score);`,`def fusion(g, d): return sorted(g + d)`,`echo "Sauvegarde terminee" >> journal.txt`,
+   `CREATE TABLE jeu (id INT PRIMARY KEY, nom VARCHAR(50));`,`ping -c 4 8.8.8.8 && traceroute 8.8.8.8`,`import matplotlib.pyplot as plt`,
+   `document.querySelector('#bouton').addEventListener('click', go);`,`public class Tuile { private final int couleur; private final int forme; }`,
+   `if [ -f "$FICHIER" ]; then echo "existe"; fi`,`mvn clean package -DskipTests && java -jar target/app.jar`,`app.get('/recettes/:id', (req, res) => res.json(recette));`,
+   `SELECT p.nom, SUM(v.ventes) FROM jeux p JOIN ventes v ON p.id = v.id GROUP BY p.nom;`
+  ].sort(function(a,b){return a.length-b.length});
+  var n=0,el,line,J={};
+  function paint(inp){
+   var v=inp.value,h="";
+   for(var i=0;i<line.length;i++)h+='<span class="'+(i<v.length?(v[i]===line[i]?"ok":"ko"):"")+'">'+esc(line[i])+'</span>';
+   el.querySelector("#wk-ln").innerHTML=h;
+  }
+  function next(){
+   line=LINES[r(Math.min(LINES.length,6+n*2))];
+   el.innerHTML='<p class="wk-q">Recopie la ligne exactement, puis appuie sur Entrée.</p><pre class="wk-code" id="wk-ln"></pre><input type="text" id="wk-in" autocomplete="off" spellcheck="false" autocapitalize="off" aria-label="Ta saisie"><p class="wk-tip">Ligne n°'+(n+1)+'</p>';
+   var inp=el.querySelector("#wk-in");paint(inp);inp.focus();
+   inp.oninput=function(){paint(inp)};
+   inp.onkeydown=function(e){
+    if(e.key!=="Enter")return;e.preventDefault();
+    if(inp.value===line){n++;pay(4+Math.floor(line.length/10));tire(2.5);if(cur===J)next()}
+    else fine(3);
+   };
+  }
+  J.icon="⌨️";J.name="Recopier du code";J.desc="Recopie des lignes de code sans la moindre faute.";J.pay="≈ 4 à 8 € la ligne · −3 € si faux";
+  J.start=function(e){el=e;next()};J.stop=function(){};
+  return J;
+ })();
+
+ // ---------- 3. Tri de colis ----------
+ var COLIS=(function(){
+  var CL=["#e63946","#3a86ff","#2ecc71"],SH=["●","▲","■"],n=0,rule=0,to=null,el,pk,J={};
+  function ruleTxt(){return rule?"Trier par FORME : ● → bac 1 · ▲ → bac 2 · ■ → bac 3":"Trier par COULEUR : rouge → bac 1 · bleu → bac 2 · vert → bac 3"}
+  function spawn(){
+   pk={c:r(3),s:r(3)};
+   el.querySelector("#wk-pk").innerHTML='<span style="color:'+CL[pk.c]+'">'+SH[pk.s]+'</span>';
+   var dur=Math.max(2000,5600-n*70),bar=el.querySelector("#wk-tb");
+   bar.style.transition="none";bar.style.width="100%";void bar.offsetWidth;bar.style.transition="width "+dur+"ms linear";bar.style.width="0";
+   clearTimeout(to);to=setTimeout(function(){answer(-1)},dur);
+  }
+  function answer(b){
+   if(cur!==J||!pk)return;clearTimeout(to);
+   if(b===(rule?pk.s:pk.c))pay(2);else fine(3);
+   n++;
+   if(n%8===0){rule=1-rule;var ru=el.querySelector("#wk-ru");ru.textContent="CHANGEMENT DE CONSIGNE ! "+ruleTxt();ru.className="wk-rule chg";setTimeout(function(){ru.className="wk-rule";ru.textContent=ruleTxt()},1800)}
+   else el.querySelector("#wk-ru").textContent=ruleTxt();
+   tire(.9);if(cur===J)spawn();
+  }
+  J.icon="📦";J.name="Tri de colis";J.desc="Trie chaque colis dans le bon bac avant la fin du temps. La consigne change !";J.pay="2 € le colis · −3 € si erreur ou retard";
+  J.start=function(e){
+   el=e;n=0;rule=0;
+   el.innerHTML='<div class="wk-rule" id="wk-ru"></div><div class="wk-pk" id="wk-pk"></div><div class="wk-tbar"><i id="wk-tb"></i></div><div class="wk-bins"><button type="button" data-bin="0">Bac 1</button><button type="button" data-bin="1">Bac 2</button><button type="button" data-bin="2">Bac 3</button></div><p class="wk-tip">Touches 1, 2, 3 du clavier également.</p>';
+   el.querySelector("#wk-ru").textContent=ruleTxt();
+   el.querySelector(".wk-bins").onclick=function(ev){var b=ev.target.closest("[data-bin]");if(b)answer(+b.getAttribute("data-bin"))};
+   spawn();
+  };
+  J.stop=function(){clearTimeout(to);pk=null};
+  J.key=function(k){if(k==="1"||k==="2"||k==="3")answer(+k-1)};
+  return J;
+ })();
+
+ // ---------- 4. Comptabilité ----------
+ var COMPTA=(function(){
+  var n=0,el,sum,J={};
+  function next(){
+   var N=Math.min(12,4+Math.floor(n/3)),a=[],i;sum=0;
+   for(i=0;i<N;i++){var v=100+r(900);a.push(v);sum+=v}
+   el.innerHTML='<p class="wk-q">Additionne la facture de tête, puis appuie sur Entrée.</p><div class="wk-sum">'+a.join("<br>")+'</div><input type="number" id="wk-in" aria-label="Total"><p class="wk-tip">Facture n°'+(n+1)+' · '+N+' lignes</p>';
+   var inp=el.querySelector("#wk-in");inp.focus();
+   inp.onkeydown=function(e){
+    if(e.key!=="Enter"||inp.value==="")return;e.preventDefault();
+    if(+inp.value===sum)pay(3+N);else fine(3);
+    n++;tire(2.5);if(cur===J)next();
+   };
+  }
+  J.icon="🧮";J.name="Comptabilité";J.desc="Additionne de longues factures de tête.";J.pay="≈ 7 à 15 € la facture · −3 € si faux";
+  J.start=function(e){el=e;next()};J.stop=function(){};
+  return J;
+ })();
+
+ // ---------- 5. La mine ----------
+ var MINE=(function(){
+  var M={ore:0,pick:1,miners:0},iv=null,el,J={};
+  function cP(){return Math.floor(40*Math.pow(1.7,M.pick-1))}
+  function cM(){return Math.floor(80*Math.pow(1.8,M.miners))}
+  function upd(){
+   el.querySelector("#wk-o").textContent=M.ore+" minerai"+(M.ore>1?"s":"");
+   el.querySelector("#wk-pk2").textContent="⛏ Piocher (+"+M.pick+")";
+   var p=el.querySelector("#wk-up"),m=el.querySelector("#wk-mi"),s=el.querySelector("#wk-se");
+   p.textContent="Pioche renforcée : "+cP()+" minerais";p.disabled=M.ore<cP();
+   m.textContent="Engager un mineur (+1/s, "+M.miners+" en poste) : "+cM()+" minerais";m.disabled=M.ore<cM();
+   s.textContent="Vendre : "+Math.floor(M.ore/20)+" €";s.disabled=M.ore<20;
+  }
+  J.icon="⛏";J.name="La mine";J.desc="Pioche, améliore ton équipement, revends le minerai.";J.pay="20 minerais = 1 € · pas de fatigue";
+  J.start=function(e){
+   el=e;
+   el.innerHTML='<div class="wk-ore" id="wk-o"></div><button type="button" class="wk-pick" id="wk-pk2"></button><div style="display:grid;gap:8px"><button type="button" id="wk-up"></button><button type="button" id="wk-mi"></button><button type="button" id="wk-se"></button></div>';
+   el.onclick=function(ev){
+    var b=ev.target.closest("button");if(!b)return;
+    if(b.id==="wk-pk2")M.ore+=M.pick;
+    else if(b.id==="wk-up"&&M.ore>=cP()){M.ore-=cP();M.pick++}
+    else if(b.id==="wk-mi"&&M.ore>=cM()){M.ore-=cM();M.miners++}
+    else if(b.id==="wk-se"&&M.ore>=20){var g=Math.floor(M.ore/20);M.ore-=g*20;money(g)}
+    upd();
+   };
+   upd();clearInterval(iv);
+   iv=setInterval(function(){if(M.miners){M.ore+=M.miners;upd()}},1000);
+  };
+  J.stop=function(){clearInterval(iv)};
+  return J;
+ })();
+
+ var JOBS={captcha:CAP,code:CODE,colis:COLIS,compta:COMPTA,mine:MINE};
+
+ function openWork(){
+  if(isOpen)return;
+  isOpen=true;prev=document.activeElement;
+  $("#wk-bank").textContent=rd()+" €";session=0;updFat();menu();
+  wk.classList.add("open");$(".wk-box").focus();
+ }
+ function closeWk(){
+  if(!isOpen)return;
+  if(cur&&cur.stop)cur.stop();cur=null;clearInterval(pauseT);
+  isOpen=false;wk.classList.remove("open");
+  if(prev&&prev.focus)prev.focus();
+ }
+ window.openWork=openWork;
+ wk.addEventListener("click",function(e){
+  if(e.target===wk){closeWk();return}
+  var w=e.target.closest("[data-w]"),j=e.target.closest("[data-job]");
+  if(w){var k=w.getAttribute("data-w");if(k==="close")closeWk();else if(k==="menu")menu()}
+  else if(j)launch(j.getAttribute("data-job"));
+ });
+ document.addEventListener("keydown",function(e){
+  if(!isOpen)return;
+  if(e.key==="Escape"){e.preventDefault();closeWk();return}
+  if(cur&&cur.key&&!/INPUT|TEXTAREA/.test((e.target&&e.target.tagName)||""))cur.key(e.key);
  });
 })();
 </script>
